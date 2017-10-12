@@ -31,8 +31,8 @@ For definitions of terminology used, please refer to our [terminology reference]
    Installing Setuptools............................................done.
    Installing Pip...................................................done.
    Created virtualenv at /home/ops/mozart.
-   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.jpl.nasa.gov/api/v3/repos/hysds/hysds-framework/releases
-   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.jpl.nasa.gov
+   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
+   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
    v2.0.0-alpha.1
    v2.0.0-alpha.2
@@ -62,8 +62,8 @@ For definitions of terminology used, please refer to our [terminology reference]
    Installing Setuptools............................................done.
    Installing Pip...................................................done.
    Created virtualenv at /home/ops/metrics.
-   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.jpl.nasa.gov/api/v3/repos/hysds/hysds-framework/releases
-   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.jpl.nasa.gov
+   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
+   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
    v2.0.0-alpha.1
    v2.0.0-alpha.2
@@ -93,8 +93,8 @@ For definitions of terminology used, please refer to our [terminology reference]
    Installing Setuptools............................................done.
    Installing Pip...................................................done.
    Created virtualenv at /home/ops/sciflo.
-   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.jpl.nasa.gov/api/v3/repos/hysds/hysds-framework/releases
-   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.jpl.nasa.gov
+   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
+   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
    v2.0.0-alpha.1
    v2.0.0-alpha.2
@@ -124,8 +124,8 @@ For definitions of terminology used, please refer to our [terminology reference]
    Installing Setuptools............................................done.
    Installing Pip...................................................done.
    Created virtualenv at /home/ops/verdi.
-   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.jpl.nasa.gov/api/v3/repos/hysds/hysds-framework/releases
-   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.jpl.nasa.gov
+   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
+   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
    v2.0.0-alpha.1
    v2.0.0-alpha.2
@@ -155,8 +155,8 @@ For definitions of terminology used, please refer to our [terminology reference]
    Installing Setuptools............................................done.
    Installing Pip...................................................done.
    Created virtualenv at /home/ops/verdi.
-   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.jpl.nasa.gov/api/v3/repos/hysds/hysds-framework/releases
-   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.jpl.nasa.gov
+   [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
+   [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
    v2.0.0-alpha.1
    v2.0.0-alpha.2
