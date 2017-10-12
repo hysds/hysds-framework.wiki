@@ -1,5 +1,5 @@
 - [[Home]]
-- [Downloads](https://github.jpl.nasa.gov/hysds-org/hysds-framework/releases)
+- [Downloads](https://github.com/hysds/hysds-framework/releases)
 - [[Docs]]
   - [[Installation]]
   - [[Cluster Setup]]

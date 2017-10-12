@@ -1,5 +1,5 @@
 # Integrating a "Hello World" Dataset Type
-For definitions of terminology used, please refer to our [terminology reference](https://github.jpl.nasa.gov/hysds-org/hysds-framework/wiki/Docs#general-hysds-terminology).
+For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
 In this tutorial, we continue where we left off in integrating our first job type, [[Hello World]]. We will update our job type to generate a HySDS dataset that will be automatically ingested and catalogued into the system.
 
@@ -54,7 +54,7 @@ In this tutorial, we continue where we left off in integrating our first job typ
    ```
    If your jenkins job for the master branch of your `hello_world` repo was configured correctly, the `git push` should have kicked off a rebuild of the container. If not, navigate to your `ci` instance (e.g. http://<your-ci-instance>:8080) and manually schedule a build
 
-   [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-jenkins.png|alt=jenkins]]
+   [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-jenkins.png|alt=jenkins]]
 
 4. Test the script by running it
    ```
@@ -145,11 +145,11 @@ In this tutorial, we continue where we left off in integrating our first job typ
    ```
 9. Verify that your new dataset was published to your HySDS cluster. Open up a browser and point it to your `grq` instance's `tosca` (Dataset FacetSearch) interface (e.g. https://<your-grq-instance>/search). On the left panel you should see your new dataset type listed under the "dataset" facet showing 1 result
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-tosca.png|alt=tosca]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-tosca.png|alt=tosca]]
 
     Click on "hello_world-product" under the "dataset" facet and your result set should be constrained now to just the dataset you just ingested
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-dataset_ingest.png|alt=dataset]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-dataset_ingest.png|alt=dataset]]
 10. Now that we've verified that the new dataset is recognized by the system, let's commit the changes and push the updates to the rest of the system. On `mozart`
     ```
     cd ~/hysds_cluster_setup

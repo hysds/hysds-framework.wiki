@@ -1,5 +1,5 @@
 # Integrating a "Hello World" Job Type
-For definitions of terminology used, please refer to our [terminology reference](https://github.jpl.nasa.gov/hysds-org/hysds-framework/wiki/Docs#general-hysds-terminology).
+For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
 When installation (see [[Installation]]) and setup of your HySDS cluster (see [[Cluster Setup]]) is complete, you can start integrating job types (PGE or non-PGE) into the system. In this tutorial, we integrate our first job type which will simply echo "Hello World".
 
@@ -157,12 +157,12 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     Follow these instructions to configure the webhook on github so that it can trigger rebuild and deployment.
 14. Navigate to your `ci` instance (e.g. http://\<your-ci-instance\>:8080) to validate that the jenkins job was configured
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-jenkins.png|alt=jenkins]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-jenkins.png|alt=jenkins]]
     You should see your jenkins job named as "container-builder_\<your repo name\>_\<branch\>" (e.g. container-builder_gmanipon_hello_world_master).
 15. Verify that the jenkins job runs to completion by manually scheduling a build. The jenkins job will build the docker image, publish it to your S3 code bucket, and register the job types into you HySDS cluster. Click on the green arrow and view the console output to validate.
 16. Verify that your new job type was published to your HySDS cluster. Open up a browser and point it to your `mozart` instance's ElasticSearch head plugin (e.g. http://\<your-mozart-instance\>:9200/_plugin/head)
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-head.png|alt=head]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-head.png|alt=head]]
     Alternatively, you can query for the the "Hello World" job-spec using curl
     ```
     curl -s localhost:9200/job_specs/job_spec/job-hello_world:master | python -m json.tool
@@ -193,25 +193,25 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
 18. Navigate to your `grq` instance (e.g. http://\<your-grq-instance\>/search) to validate that the AOI dataset was ingested
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-ingest.png|alt=ingest]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-ingest.png|alt=ingest]]
 
 19. Next click on the "On-Demand" button. If you don't see the "On-Demand" button, then the AOI dataset wasn't ingested correctly. Otherwise, a modal titled "On-Demand (Process Results)" should pop up as below
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-on_demand.png|alt=on-demand]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-on_demand.png|alt=on-demand]]
 
     Enter the value "test" into the "Tag" field, select "Hello World [master]" for the "Action" field, and select "job_worker-small" for the "Queue" field (should already be selected because it is the "recommended-queue" based on our job-spec.json.hello_world that we composed earlier). You can leave the "Priority" field at "0" for now
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-submit_on_demand.png|alt=submit]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-submit_on_demand.png|alt=submit]]
 
     Click on "Process Now".
 20. You will then get another modal providing you with a link to the HySDS Resource Management interface (aka `figaro`) for the job you just submitted. Click on the link to open up `figaro`. If the link doesn't open up correctly, there may be a routing issue with the private vs. public IP address in the `tosca` configuration. Alternately, navigate to your `mozart` instance (e.g. http://\<your-mozart-instance\>/figaro) to view your job. Click on the "Queued" button to facet down to the jobs that are in a "job-queued" state
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-job_queued.png|alt=queued]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-job_queued.png|alt=queued]]
 
     For advanced users, navigate to the RabbitMQ Admin interface (e.g. http://\<your-mozart-instance\>:15672/#/queues) 
  running on your `mozart` instance to view the queued jobs and tasks
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-rabbitmq.png|alt=rabbitmq]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-rabbitmq.png|alt=rabbitmq]]
 
     It will be stuck in the `job-queued` because there are no workers configured to process jobs from the "job_worker-small" queue. 
 21. Let's configure your `factotum` instance to start up a worker that will pull jobs from the "job_worker-small" queue. On your `mozart` instance, change directory back to your `hysds_cluster_setup` and take a look at the line in `update_factotum.sh` that provisions the `supervisord.conf` configuration
@@ -283,19 +283,19 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
 23. Navigate to your `mozart` instance (e.g. http://\<your-mozart-instance\>/figaro) to view your job again. Click on the "Started" button to facet down to the jobs that are in a "job-started" state
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-job_started.png|alt=started]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-job_started.png|alt=started]]
 
     When the job is finished executing, you should have a job that is in a "job-completed" state
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-job_completed.png|alt=completed]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-job_completed.png|alt=completed]]
 
 24. Click on the "work directory" link to view the live work directory on factotum. All STDOUT output will go into the `_stdout.txt` file and all STDERR output will go into the `_stderr.txt`. Here's what `_stdout.txt` should show
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-stdout.png|alt=stdout]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-stdout.png|alt=stdout]]
 
     and what the `_stderr.txt` should show
 
-    [[https://github.jpl.nasa.gov/hysds-org/hysds-framework/blob/master/wiki_images/hello_world-stderr.png|alt=stderr]]
+    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-stderr.png|alt=stderr]]
 
 ### That's it!
 Congratulations, you've integrated a new job type into your HySDS cluster and successfully executed it.

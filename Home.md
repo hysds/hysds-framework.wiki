@@ -4,28 +4,28 @@ The Hybrid Science Data System (HySDS) scalably powers the ingestion, metadata e
 
 ## Links:
 
-* [Wiki](https://github.jpl.nasa.gov/hysds-org/hysds-framework/wiki)
+* [Wiki](https://github.com/hysds/hysds-framework/wiki)
 * [Website]
 * [About]
-* [Downloads](https://github.jpl.nasa.gov/hysds-org/hysds-framework/releases)
-* [Docs](https://github.jpl.nasa.gov/hysds-org/hysds-framework/wiki/Docs)
+* [Downloads](https://github.com/hysds/hysds-framework/releases)
+* [Docs](https://github.com/hysds/hysds-framework/wiki/Docs)
 * [Docs (Confluence Wiki)](https://wiki.jpl.nasa.gov/display/hysds/Documentation)
 
 **Components:**
 
-* [hysds](https://github.jpl.nasa.gov/hysds-org/hysds)
-* [sciflo](https://github.jpl.nasa.gov/hysds-org/sciflo)
-* [hysds_commons](https://github.jpl.nasa.gov/hysds-org/hysds_commons)
-* [osaka](https://github.jpl.nasa.gov/hysds-org/osaka)
-* [prov_es](https://github.jpl.nasa.gov/hysds-org/prov_es)
-* [mozart](https://github.jpl.nasa.gov/hysds-org/mozart)
-* [figaro](https://github.jpl.nasa.gov/hysds-org/figaro)
-* [grq2](https://github.jpl.nasa.gov/hysds-org/grq2)
-* [tosca](https://github.jpl.nasa.gov/hysds-org/tosca)
-* [spyddder-man](https://github.jpl.nasa.gov/hysds-org/spyddder-man)
-* [lightweight-jobs](https://github.jpl.nasa.gov/hysds-org/lightweight-jobs)
-* [hysds-dockerfiles](https://github.jpl.nasa.gov/hysds-org/hysds-dockerfiles)
-* [container-builder](https://github.jpl.nasa.gov/hysds-org/container-builder)
-* [s3-bucket-listing](https://github.jpl.nasa.gov/hysds-org/s3-bucket-listing)
+* [hysds](https://github.com/hysds/hysds)
+* [sciflo](https://github.com/hysds/sciflo)
+* [hysds_commons](https://github.com/hysds/hysds_commons)
+* [osaka](https://github.com/hysds/osaka)
+* [prov_es](https://github.com/hysds/prov_es)
+* [mozart](https://github.com/hysds/mozart)
+* [figaro](https://github.com/hysds/figaro)
+* [grq2](https://github.com/hysds/grq2)
+* [tosca](https://github.com/hysds/tosca)
+* [spyddder-man](https://github.com/hysds/spyddder-man)
+* [lightweight-jobs](https://github.com/hysds/lightweight-jobs)
+* [hysds-dockerfiles](https://github.com/hysds/hysds-dockerfiles)
+* [container-builder](https://github.com/hysds/container-builder)
+* [s3-bucket-listing](https://github.com/hysds/s3-bucket-listing)
 
 ## API/Breaking Changes

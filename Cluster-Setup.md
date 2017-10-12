@@ -1,5 +1,5 @@
 # Initial Cluster Setup
-For definitions of terminology used, please refer to our [terminology reference](https://github.jpl.nasa.gov/hysds-org/hysds-framework/wiki/Docs#general-hysds-terminology).
+For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
 When installation of the HySDS framework is complete on each of the cluster instances (see [[Installation]]), we must configure them so that they can talk to each other. We do this using the `hysds_cluster_setup` repo on the `mozart` instance. The idea is that all code and configuration is centralized on the `mozart` instance and when ready to deploy updates during the development cycle or when upgrading operations, we can push them easily from a single location.
 
@@ -12,15 +12,15 @@ When installation of the HySDS framework is complete on each of the cluster inst
    cd hysds_cluster_setup
    ```
    ### Option 2 (for developers)
-   You can instead navigate to the `hysds_cluster_setup` repo at https://github.jpl.nasa.gov/hysds-org/hysds_cluster_setup and click "Fork" at the top right. Once you've created a fork of the repo, log into your `mozart` instance and clone your forked repo
+   You can instead navigate to the `hysds_cluster_setup` repo at https://github.com/hysds/hysds_cluster_setup and click "Fork" at the top right. Once you've created a fork of the repo, log into your `mozart` instance and clone your forked repo
    ```
    cd $HOME
    git clone https://github.jpl.nasa.gov/gmanipon/hysds_cluster_setup.git
    cd hysds_cluster_setup
    ```
-   Add an upstream remote so that you can pull in future updates from https://github.jpl.nasa.gov/hysds-org/hysds_cluster_setup
+   Add an upstream remote so that you can pull in future updates from https://github.com/hysds/hysds_cluster_setup
    ```
-   git remote add upstream https://github.jpl.nasa.gov/hysds-org/hysds_cluster_setup.git
+   git remote add upstream https://github.com/hysds/hysds_cluster_setup.git
    git fetch upstream
    ```
    and create a branch from master for your HySDS cluster
@@ -112,7 +112,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
    | MONITORED_QUEUE | name of HySDS worker queue to monitor using CloudWatch custom metrics (for triggering of AutoScale groups | dumby-job_worker-large |
    | PROVES_URL | url to PROV-ES server (optional) | https://prov-es.jpl.nasa.gov/beta |
    | PROVES_IMPORT_URL | PROV-ES API url for import of PROV-ES documents (optional) | https://prov-es.jpl.nasa.gov/beta/api/v0.1/prov_es/import/json |
-   | DATASETS_CFG | location of [datasets configuration](https://github.jpl.nasa.gov/hysds-org/hysds-framework/wiki/Datasets#dataset-configuration-how-to-configure-hysds-to-recognize-a-dataset-for-ingest) on workers | /home/ops/verdi/etc/datasets.json |
+   | DATASETS_CFG | location of [datasets configuration](https://github.com/hysds/hysds-framework/wiki/Datasets#dataset-configuration-how-to-configure-hysds-to-recognize-a-dataset-for-ingest) on workers | /home/ops/verdi/etc/datasets.json |
    | SYSTEM_JOBS_QUEUE | name of queue to use for system jobs | system-jobs-queue |
    | GIT_OAUTH_TOKEN | Github OAuth token to use on `ci` instance when checking out code for continuous integration | \<token\> |
 5. Copy the datasets.json.s3 template to datasets.json
