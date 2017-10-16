@@ -6,4 +6,5 @@
   - [[Hello World]]
   - [[Hello Dataset]]
   - [Datasets Reference](Datasets)
+  - [[Puppet Automation]]
   - [[FAQs]]
