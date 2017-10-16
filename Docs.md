@@ -24,4 +24,5 @@ This section provides documentation on the core HySDS system.
 - [[Hello World]]
 - [[Hello Dataset]]
 - [Datasets Reference](Datasets)
+- [[Puppet Automation]]
 - [[FAQs]]
