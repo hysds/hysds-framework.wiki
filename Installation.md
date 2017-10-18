@@ -38,18 +38,13 @@ For definitions of terminology used, please refer to our [terminology reference]
    $ ./install.sh mozart -r v2.0.0-alpha.3
    ```
 ### Install HySDS framework on metrics
-1. Log into your `metrics` instance and setup Github OAuth token file
-   ```
-   cd $HOME
-   echo "GIT_OAUTH_TOKEN=<your github oauth token>" > .git_oauth_token
-   chmod 400 .git_oauth_token
-   ```
-2. Clone the HySDS framework repostory and enter it
+1. Log into your `metrics` instance
+1. Clone the HySDS framework repostory and enter it
    ```
    git clone https://github.com/hysds/hysds-framework.git
    cd hysds-framework
    ```
-3. Select the HySDS framework release tag you'd like to install for metrics
+1. Select the HySDS framework release tag you'd like to install for metrics
    ```
    $ ./install.sh metrics
    HySDS install directory set to /home/ops/metrics
@@ -64,23 +59,18 @@ For definitions of terminology used, please refer to our [terminology reference]
    v2.0.0-alpha.2
    v2.0.0-alpha.3
    ```
-4. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the metrics component
+1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the metrics component
    ```
    $ ./install.sh metrics -r v2.0.0-alpha.3
    ```
 ### Install HySDS framework on grq
-1. Log into your `grq` instance and setup Github OAuth token file
-   ```
-   cd $HOME
-   echo "GIT_OAUTH_TOKEN=<your github oauth token>" > .git_oauth_token
-   chmod 400 .git_oauth_token
-   ```
-2. Clone the HySDS framework repostory and enter it
+1. Log into your `grq` instance
+1. Clone the HySDS framework repostory and enter it
    ```
    git clone https://github.com/hysds/hysds-framework.git
    cd hysds-framework
    ```
-3. Select the HySDS framework release tag you'd like to install for grq
+1. Select the HySDS framework release tag you'd like to install for grq
    ```
    $ ./install.sh grq
    HySDS install directory set to /home/ops/sciflo
@@ -95,23 +85,18 @@ For definitions of terminology used, please refer to our [terminology reference]
    v2.0.0-alpha.2
    v2.0.0-alpha.3
    ```
-4. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the grq component
+1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the grq component
    ```
    $ ./install.sh grq -r v2.0.0-alpha.3
    ```
 ### Install HySDS framework on factotum (specialized verdi instance)
-1. Log into your `factotum` instance and setup Github OAuth token file
-   ```
-   cd $HOME
-   echo "GIT_OAUTH_TOKEN=<your github oauth token>" > .git_oauth_token
-   chmod 400 .git_oauth_token
-   ```
-2. Clone the HySDS framework repostory and enter it
+1. Log into your `factotum` instance
+1. Clone the HySDS framework repostory and enter it
    ```
    git clone https://github.com/hysds/hysds-framework.git
    cd hysds-framework
    ```
-3. Select the HySDS framework release tag you'd like to install for factotum
+1. Select the HySDS framework release tag you'd like to install for factotum
    ```
    $ ./install.sh verdi
    HySDS install directory set to /home/ops/verdi
@@ -126,23 +111,18 @@ For definitions of terminology used, please refer to our [terminology reference]
    v2.0.0-alpha.2
    v2.0.0-alpha.3
    ```
-4. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the factotum component
+1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the factotum component
    ```
    $ ./install.sh verdi -r v2.0.0-alpha.3
    ```
 ### Install HySDS framework on ci (verdi specialized for continuous integration)
-1. Log into your `ci` instance and setup Github OAuth token file
-   ```
-   cd $HOME
-   echo "GIT_OAUTH_TOKEN=<your github oauth token>" > .git_oauth_token
-   chmod 400 .git_oauth_token
-   ```
-2. Clone the HySDS framework repostory and enter it
+1. Log into your `ci` instance
+1. Clone the HySDS framework repostory and enter it
    ```
    git clone https://github.com/hysds/hysds-framework.git
    cd hysds-framework
    ```
-3. Select the HySDS framework release tag you'd like to install for ci
+1. Select the HySDS framework release tag you'd like to install for ci
    ```
    $ ./install.sh verdi
    HySDS install directory set to /home/ops/verdi
@@ -157,7 +137,7 @@ For definitions of terminology used, please refer to our [terminology reference]
    v2.0.0-alpha.2
    v2.0.0-alpha.3
    ```
-4. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the ci component
+1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the ci component
    ```
    $ ./install.sh verdi -r v2.0.0-alpha.3
    ```
