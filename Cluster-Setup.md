@@ -15,7 +15,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
    You can instead navigate to the `hysds_cluster_setup` repo at https://github.com/hysds/hysds_cluster_setup and click "Fork" at the top right. Once you've created a fork of the repo, log into your `mozart` instance and clone your forked repo
    ```
    cd $HOME
-   git clone https://github.com/pymonger/hysds_cluster_setup.git
+   git clone https://github.com/hysds/hysds_cluster_setup.git
    cd hysds_cluster_setup
    ```
    Add an upstream remote so that you can pull in future updates from https://github.com/hysds/hysds_cluster_setup
