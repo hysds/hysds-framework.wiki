@@ -8,22 +8,17 @@ For definitions of terminology used, please refer to our [terminology reference]
   1. `grq` - https://github.com/hysds/puppet-grq
   1. `factotum` - https://github.com/hysds/puppet-factotum
   1. `ci` - https://github.com/hysds/puppet-cont_int
-- Generate a Github OAuth token: https://help.github.com/articles/creating-a-personal-access-token-for-the-command-line/ 
 
 ## Install HySDS framework on each instance
 ### Install HySDS framework on mozart
-1. Log into your `mozart` instance and setup Github OAuth token file
+1. Log into your `mozart` instance
+1. Clone the HySDS framework repostory and enter it
    ```
    cd $HOME
-   echo "GIT_OAUTH_TOKEN=<your github oauth token>" > .git_oauth_token
-   chmod 400 .git_oauth_token
-   ```
-2. Clone the HySDS framework repostory and enter it
-   ```
    git clone https://github.com/hysds/hysds-framework.git
    cd hysds-framework
    ```
-3. Select the HySDS framework release tag you'd like to install for mozart
+1. Select the HySDS framework release tag you'd like to install for mozart
    ```
    $ ./install.sh mozart
    HySDS install directory set to /home/ops/mozart
@@ -38,7 +33,7 @@ For definitions of terminology used, please refer to our [terminology reference]
    v2.0.0-alpha.2
    v2.0.0-alpha.3
    ```
-4. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the mozart component
+1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the mozart component
    ```
    $ ./install.sh mozart -r v2.0.0-alpha.3
    ```
