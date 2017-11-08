@@ -57,7 +57,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
    | MOZART_ES_FQDN | publicly resolvable FQDN of `mozart` elasticsearch instance (if running elasticsearch on a different instance); otherwise replicate value from MOZART_FQDN | gman-jobs.hysds.net |
    | OPS_USER | ops account on HySDS cluster instances | ops or hysdsops or swotops |
    | OPS_HOME | ops account home directory on HySDS cluster instances | /home/ops or /data/home/hysdsops |
-   | OPS_PASSWORD_HASH | sha224sum password hash for ops user account login to HySDS web interfaces | output of `echo -n mypassword | sha224sum` |
+   | OPS_PASSWORD_HASH | sha224sum password hash for ops user account login to HySDS web interfaces | output of `echo -n mypassword \| sha224sum` |
    | LDAP_GROUPS | comma-separated list of LDAP groups to use for user authentication into HySDS web interfaces | hysds-v2,aria.users,ariamh |
    | KEY_FILENAME | private ssh key to use for logging into other cluster instances; used for deployment via fabric | /home/ops/.ssh/id_rsa |
    | JENKINS_USER | account on `ci` instance that owns and runs the Jenkins CI server | jenkins |
