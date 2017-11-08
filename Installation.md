@@ -12,7 +12,7 @@ For definitions of terminology used, please refer to our [terminology reference]
 ## Install HySDS framework on each instance
 ### Install HySDS framework on mozart
 1. Log into your `mozart` instance
-1. Clone the HySDS framework repostory and enter it
+1. Clone the HySDS framework repository and enter it
    ```
    cd $HOME
    git clone https://github.com/hysds/hysds-framework.git
@@ -33,6 +33,8 @@ For definitions of terminology used, please refer to our [terminology reference]
    v2.0.0-alpha.2
    v2.0.0-alpha.3
    ```
+  The latest releases are here: https://github.com/hysds/hysds-framework/releases
+  Each was taken from the latest head state of all repos at time of release.
 1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the mozart component
    ```
    $ ./install.sh mozart -r v2.0.0-alpha.3
