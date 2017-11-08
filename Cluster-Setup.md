@@ -124,7 +124,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
    ssh-keygen -t rsa
    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
    ```
-7. To allow Fabric to log into other instances to make updates, other instances needs this key. Log into the rest of the instances (`metrics`, `grq`, `factotum`, and `ci`) and append the contents of the public key generated to each instance's ~/.ssh/authorized_keys.
+7. To allow Fabric to log into other instances to make updates, other instances needs this key. Log into the rest of the instances (`metrics`, `grq`, `factotum`, and `ci`) and append the contents of the public key generated to each instance's ~/.ssh/authorized_keys with the key for user hysdsops @ mozart.
 8. On the `mozart` instance, run the `update_mozart.sh` script
     ```
     ./update_mozart.sh
