@@ -229,7 +229,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     What we will do then is copy the template to `~/hysds_cluster_setup/files`, modify it to include start up of `celery` workers for the `job_worker-small` queue, update the `update_factotum.sh` script to use `~/hysds_cluster_setup/files` for the template directory
     ```
     cp ~/mozart/ops/hysds/configs/supervisor/supervisord.conf.factotum files/
-    vi files/update_factotum.sh
+    vi update_factotum.sh
     ```
     Change the template directory for `supervisord.conf.factotum` and save
     ```
