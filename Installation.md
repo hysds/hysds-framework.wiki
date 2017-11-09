@@ -15,6 +15,19 @@ Each was taken from the latest head state of all repos at time of release.
 
 ### Install HySDS framework on mozart
 1. Log into your `mozart` instance
+   ```
+   ssh -i <PEM file> ops@<mozart IP>
+   ```
+1. Create ssh private/public keys for automating deployment and append the contents of the public key generated to ~/.ssh/authorized_keys
+   ```
+   ssh-keygen -t rsa
+   cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+   ```
+1. Copy the PEM file that you used to log into the `mozart` instance into ~/.ssh directory.
+1. Ensure the permissions on the PEM file are readable by your account only:
+   ```
+   chmod 400 <PEM file>
+   ```
 1. Clone the HySDS framework repository and enter it
    ```
    cd $HOME
@@ -32,16 +45,27 @@ Each was taken from the latest head state of all repos at time of release.
    [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
    [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
-   v2.0.0-alpha.1
-   v2.0.0-alpha.2
-   v2.0.0-alpha.3
+   v2.0.0-beta.3
+   v2.1.0-beta.0
+   v2.1.0-beta.1
    ```
-1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the mozart component
+1. Install the HySDS release you want to install (e.g. v2.1.0-beta.1) for the mozart component
    ```
-   $ ./install.sh mozart -r v2.0.0-alpha.3
+   $ ./install.sh mozart -r <release>
+
+   e.g.
+   
+   $ ./install.sh mozart -r v2.1.0-beta.1
    ```
 ### Install HySDS framework on metrics
+1. On the `mozart` instance, cat the public key over to the `~/.ssh/authorized_keys` file on the `metrics` instance
+   ```
+   cat ~/.ssh/id_rsa.pub | ssh -i <PEM file> <metrics IP> "cat >> .ssh/authorized_keys"
+   ``` 
 1. Log into your `metrics` instance
+   ```
+   ssh <metrics IP>
+   ```
 1. Clone the HySDS framework repostory and enter it
    ```
    git clone https://github.com/hysds/hysds-framework.git
@@ -58,13 +82,17 @@ Each was taken from the latest head state of all repos at time of release.
    [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
    [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
-   v2.0.0-alpha.1
-   v2.0.0-alpha.2
-   v2.0.0-alpha.3
+   v2.0.0-beta.3
+   v2.1.0-beta.0
+   v2.1.0-beta.1
    ```
-1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the metrics component
+1. Install the HySDS release you want to install (e.g. v2.1.0-beta.1) for the metrics component
    ```
-   $ ./install.sh metrics -r v2.0.0-alpha.3
+   $ ./install.sh metrics -r <release>
+
+   e.g.
+   
+   $ ./install.sh metrics -r v2.1.0-beta.1
    ```
 ### Install HySDS framework on grq
 1. Log into your `grq` instance
