@@ -150,11 +150,9 @@ In this tutorial, we continue where we left off in integrating our first job typ
     Click on "hello_world-product" under the "dataset" facet and your result set should be constrained now to just the dataset you just ingested
 
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-dataset_ingest.png|alt=dataset]]
-10. Now that we've verified that the new dataset is recognized by the system, let's commit the changes and push the updates to the rest of the system. On `mozart`
+10. Now that we've verified that the new dataset is recognized by the system, let's push the updates to the rest of the system. On `mozart`
     ```
     cd ~/hysds_cluster_setup
-    git commit -a -m "add dataset configuration for hello_world dataset"
-    git push
     ./stop.sh
     ./update.sh
     ./ship_verdi_code_bundle.sh
