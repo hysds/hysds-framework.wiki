@@ -28,16 +28,16 @@ When installation of the HySDS framework is complete on each of the cluster inst
    git checkout master
    git checkout -b test-cluster
    ```
-2. Copy the `cluster.py.example` file to `cluster.py`
+1. Copy the `cluster.py.example` file to `cluster.py`
    ```
    cp cluster.py.example cluster.py
    ```
-3. Copy the `context.sh.example` file to `context.sh` and secure permissions
+1. Copy the `context.sh.example` file to `context.sh` and secure permissions
    ```
    cp context.sh.example context.sh
    chmod 700 context.sh
    ```
-4. Edit the `context.sh` file and update the fields for your cluster. A description of the fields with examples below
+1. Edit the `context.sh` file and update the fields for your cluster. A description of the fields with examples below
 
    | field | description | example |
    | ----- | ----------- | ------- |
@@ -115,17 +115,11 @@ When installation of the HySDS framework is complete on each of the cluster inst
    | DATASETS_CFG | location of [datasets configuration](https://github.com/hysds/hysds-framework/wiki/Datasets#dataset-configuration-how-to-configure-hysds-to-recognize-a-dataset-for-ingest) on workers | /home/ops/verdi/etc/datasets.json |
    | SYSTEM_JOBS_QUEUE | name of queue to use for system jobs | system-jobs-queue |
    | GIT_OAUTH_TOKEN | Github OAuth token to use on `ci` instance when checking out code for continuous integration | \<token\> |
-5. Copy the datasets.json.s3 template to datasets.json
+1. Copy the datasets.json.s3 template to datasets.json
    ```
    cp files/datasets.json.s3 files/datasets.json
    ```
-6. Create ssh private/public keys for automating deployment and append the contents of the public key generated to ~/.ssh/authorized_keys
-   ```
-   ssh-keygen -t rsa
-   cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
-   ```
-7. To allow Fabric to log into other instances to make updates, other instances needs this key. Log into the rest of the instances (`metrics`, `grq`, `factotum`, and `ci`) and append the contents of the public key generated to each instance's ~/.ssh/authorized_keys with the key for user hysdsops @ mozart.
-8. Update code in environment, updates aws credentials from env var, etc. On the `mozart` instance, run the `update_mozart.sh` script
+1. Update code in environment, updates aws credentials from env var, etc. On the `mozart` instance, run the `update_mozart.sh` script
     ```
     ./update_mozart.sh
     ```
@@ -151,7 +145,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
     2017-08-25 19:04:13 death-valley-product-bucket
     ```
     If you receive any errors, they will need to be addressed.
-9. Update the rest of the HySDS instances
+1. Update the rest of the HySDS instances
     ```
     ./update_metrics.sh
     ./update_grq.sh
@@ -163,11 +157,11 @@ When installation of the HySDS framework is complete on each of the cluster inst
     ```
     ./update.sh
     ```
-10. Run the shipper script, `ship_verdi_code_bundle.sh`, to generate the code/configuration deployment bundles (aka code bundles) for each `PROJECT` and have them uploaded to your `CODE_BUCKET` bucket in S3. Recall that you defined your `PROJECTS` and `CODE_BUCKET` in the `context.sh` and we assume you've already created the bucket. The code/configuration bundle is what `verdi` instances pull upon bootup to configure themselves for your HySDS cluster
+1. Run the shipper script, `ship_verdi_code_bundle.sh`, to generate the code/configuration deployment bundles (aka code bundles) for each `PROJECT` and have them uploaded to your `CODE_BUCKET` bucket in S3. Recall that you defined your `PROJECTS` and `CODE_BUCKET` in the `context.sh` and we assume you've already created the bucket. The code/configuration bundle is what `verdi` instances pull upon bootup to configure themselves for your HySDS cluster
     ```
     ./ship_verdi_code_bundle.sh
     ```
-11. At this point our HySDS instances have been updated and the code bundles published to S3. We can now start up each instance one-by-one in the cluster and check that the HySDS services start up fine. Starting with `mozart`
+1. At this point our HySDS instances have been updated and the code bundles published to S3. We can now start up each instance one-by-one in the cluster and check that the HySDS services start up fine. Starting with `mozart`
     ```
     ./start_mozart.sh
     ```
@@ -197,7 +191,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
     Done.
     ```
     All services should show as `RUNNING`. If there are services that fail to start up to a `RUNNING` state, you'll need to fix them before proceeding. See [supervisord FAQs](FAQs#supervisord).
-12. Next start up `metrics`
+1. Next start up `metrics`
     ```
     ./start_metrics.sh
     ```
@@ -219,7 +213,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
     Done.
     ```
     All services should show as `RUNNING`. If there are services that fail to start up to a `RUNNING` state, you'll need to fix them before proceeding. See [supervisord FAQs](FAQs#supervisord).
-13. Next start up `grq`
+1. Next start up `grq`
     ```
     ./start_grq.sh
     ```
@@ -239,7 +233,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
     Done.
     ```
     All services should show as `RUNNING`. If there are services that fail to start up to a `RUNNING` state, you'll need to fix them before proceeding. See [supervisord FAQs](FAQs#supervisord).
-14. Next start up `factotum`
+1. Next start up `factotum`
     ```
     ./start_factotum.sh
     ```
@@ -328,7 +322,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
     Done.
     ```
     All services should show as `RUNNING`. If there are services that fail to start up to a `RUNNING` state, you'll need to fix them before proceeding. See [supervisord FAQs](FAQs#supervisord).
-15. At this point, you've vetted the startup process for each HySDS instance and so for future updates, you can call `start.sh` instead of the individual `start_*.sh` scripts to startup the HySDS services on all of the instances
+1. At this point, you've vetted the startup process for each HySDS instance and so for future updates, you can call `start.sh` instead of the individual `start_*.sh` scripts to startup the HySDS services on all of the instances
     ```
     ./start.sh
     ```
