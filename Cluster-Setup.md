@@ -4,29 +4,11 @@ For definitions of terminology used, please refer to our [terminology reference]
 When installation of the HySDS framework is complete on each of the cluster instances (see [[Installation]]), we must configure them so that they can talk to each other. We do this using the `hysds_cluster_setup` repo on the `mozart` instance. The idea is that all code and configuration is centralized on the `mozart` instance and when ready to deploy updates during the development cycle or when upgrading operations, we can push them easily from a single location.
 
 1. Setup the `hysds_cluster_setup` repo on `mozart`.
-   ### Option 1 (recommended)
    A copy of the `hysds_cluster_setup` repo was installed on you `mozart` instance during [[Installation]]. Copy it to the home directory of your ops user:
    ```
    cd $HOME
    cp -rp mozart/ops/hysds_cluster_setup* hysds_cluster_setup
    cd hysds_cluster_setup
-   ```
-   ### Option 2 (for developers)
-   You can instead navigate to the `hysds_cluster_setup` repo at https://github.com/hysds/hysds_cluster_setup and click "Fork" at the top right. Once you've created a fork of the repo, log into your `mozart` instance and clone your forked repo
-   ```
-   cd $HOME
-   git clone https://github.com/pymonger/hysds_cluster_setup.git
-   cd hysds_cluster_setup
-   ```
-   Add an upstream remote so that you can pull in future updates from https://github.com/hysds/hysds_cluster_setup
-   ```
-   git remote add upstream https://github.com/hysds/hysds_cluster_setup.git
-   git fetch upstream
-   ```
-   and create a branch from master for your HySDS cluster
-   ```
-   git checkout master
-   git checkout -b test-cluster
    ```
 1. Copy the `cluster.py.example` file to `cluster.py`
    ```
