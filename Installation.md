@@ -28,6 +28,14 @@ Each was taken from the latest head state of all repos at time of release.
    ```
    chmod 400 <PEM file>
    ```
+1. If there's a `mozart` directory already under you home directory, move or remove it:
+   ```
+   mv ~/mozart ~/mozart.orig
+
+   or 
+
+   rm -rf ~/mozart
+   ```
 1. Clone the HySDS framework repository and enter it
    ```
    cd $HOME
@@ -66,6 +74,14 @@ Each was taken from the latest head state of all repos at time of release.
    ```
    ssh <metrics IP>
    ```
+1. If there's a `metrics` directory already under you home directory, move or remove it:
+   ```
+   mv ~/metrics ~/metrics.orig
+
+   or 
+
+   rm -rf ~/metrics
+   ```
 1. Clone the HySDS framework repostory and enter it
    ```
    git clone https://github.com/hysds/hysds-framework.git
@@ -95,7 +111,22 @@ Each was taken from the latest head state of all repos at time of release.
    $ ./install.sh metrics -r v2.1.0-beta.1
    ```
 ### Install HySDS framework on grq
+1. On the `mozart` instance, cat the public key over to the `~/.ssh/authorized_keys` file on the `grq` instance
+   ```
+   cat ~/.ssh/id_rsa.pub | ssh -i <PEM file> <grq IP> "cat >> .ssh/authorized_keys"
+   ``` 
 1. Log into your `grq` instance
+   ```
+   ssh <grq IP>
+   ```
+1. If there's a `sciflo` directory already under you home directory, move or remove it:
+   ```
+   mv ~/sciflo ~/sciflo.orig
+
+   or 
+
+   rm -rf ~/sciflo
+   ```
 1. Clone the HySDS framework repostory and enter it
    ```
    git clone https://github.com/hysds/hysds-framework.git
@@ -112,13 +143,17 @@ Each was taken from the latest head state of all repos at time of release.
    [2017-08-09 19:25:37,789: INFO/main] Github repo URL: https://xxxxxxxx@github.com/api/v3/repos/hysds/hysds-framework/releases
    [2017-08-09 19:25:37,798: INFO/_new_conn] Starting new HTTPS connection (1): github.com
    No release specified. Use -r RELEASE | --release=RELEASE to install a specific release. Listing available releases:
-   v2.0.0-alpha.1
-   v2.0.0-alpha.2
-   v2.0.0-alpha.3
+   v2.0.0-beta.3
+   v2.1.0-beta.0
+   v2.1.0-beta.1
    ```
-1. Install the selected HySDS release (e.g. v2.0.0-alpha.3) for the grq component
+1. Install the HySDS release you want to install (e.g. v2.1.0-beta.1) for the grq component
    ```
-   $ ./install.sh grq -r v2.0.0-alpha.3
+   $ ./install.sh grq -r <release>
+
+   e.g.
+   
+   $ ./install.sh grq -r v2.1.0-beta.1
    ```
 ### Install HySDS framework on factotum (specialized verdi instance)
 1. Log into your `factotum` instance
