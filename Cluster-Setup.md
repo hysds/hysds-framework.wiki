@@ -134,7 +134,7 @@ When installation of the HySDS framework is complete on each of the cluster inst
     Warning: run() received nonzero return code 1 while executing 'kill -TERM `cat mozart/run/supervisord.pid`'!
     ```
     since `supervisord` is not running. Other than that, you'll need to fix those errors before proceeding. See [hysds_cluster_setup FAQs](FAQs#hysds_cluster_setup). After a successful run of the `update_mozart.sh` script, the `mozart` instance is ready to run its HySDS services.
-12. [Create 2 buckets](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html): one for your code and docker images (e.g. death-valley-code-bucket) and another for your datasets repository (e.g. death-valley-product-bucket). Once they've been created, check that `mozart` was provisioned with proper AWS credentials
+1. [Create 2 buckets](http://docs.aws.amazon.com/AmazonS3/latest/gsg/CreatingABucket.html): one for your code and docker images (e.g. death-valley-code-bucket) and another for your datasets repository (e.g. death-valley-product-bucket). Once they've been created, check that `mozart` was provisioned with proper AWS credentials
     ```
     pip install -U awscli
     aws s3 ls
