@@ -101,6 +101,31 @@ When installation of the HySDS framework is complete on each of the cluster inst
    ```
    cp files/datasets.json.s3 files/datasets.json
    ```
+1. Make sure Elastc search is upo and mozart and grq instances. You can run the following command to ensure:
+   ```
+   curl 'http://<mozart/grq ip>:9200/?pretty'
+   ```
+   you should get answer back from ES, something like this:
+   ```
+   {
+    "status" : 200,
+    "name" : "Dweller-in-Darkness",
+    "cluster_name" : "resource_cluster",
+    "version" : {
+      "number" : "1.7.3",
+      "build_hash" : "05d4530971ef0ea46d0f4fa6ee64dbc8df659682",
+      "build_timestamp" : "2015-10-15T09:14:17Z",
+      "build_snapshot" : false,
+      "lucene_version" : "4.10.4"
+    },
+    "tagline" : "You Know, for Search"
+   }
+
+   If not, you need to start ElasticSearch in mozart and grq instances:
+
+   ```
+   sudo systemctl start elasticsearch
+   ``` 
 1. Update code in environment, updates aws credentials from env var, etc. On the `mozart` instance, run the `update_mozart.sh` script
     ```
     ./update_mozart.sh

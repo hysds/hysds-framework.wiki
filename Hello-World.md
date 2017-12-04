@@ -155,6 +155,52 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     access to your github account, this may be done automatically for you.
     ```
     Follow these instructions to configure the webhook on github so that it can trigger rebuild and deployment.
+
+    Note: If you run into issues like : 
+    ```
+    [192.168.183.14] run: java -jar /home/ops/jenkins/war/WEB-INF/jenkins-cli.jar -s http://localhost:8080 -http -auth mkarim:9080cc69e123055d68ee19ff0dfa098a reload-configuration
+    [192.168.183.14] out: No such command: -http
+    [192.168.183.14] out:
+    ```
+    you may have a jenkins-cli.jar version that does not support -http, -auth parameters. You can either get a latest jenkins-cli.jar, or can make the following change line in cluster.py to make it work:
+    ```
+    run('java -jar %s/war/WEB-INF/jenkins-cli.jar -s http://localhost:8080 -http -auth %s:%s reload-configuration' % \
+>             (ctx['JENKINS_DIR'], juser,jkey))
+    ```
+    to:
+    ```
+    run('java -jar %s/war/WEB-INF/jenkins-cli.jar -s http://localhost:8080 reload-configuration' % ctx['JENKINS_DIR'])
+    ```
+
+    If the build fails with following error (aws encryption type) :
+    ```
+     out: aws: error: argument --sse: ignored explicit argument 'AES256'
+    ``` 
+
+    remove the encryption type value as AES256 is default type in cluster.py:
+
+    ```
+      run('aws s3 cp --sse=AES256 %s s3://%s/' % (tar_file, ctx['CODE_BUCKET']))
+    ```
+    to:
+    ```
+     run('aws s3 cp --sse %s s3://%s/' % (tar_file, ctx['CODE_BUCKET']))
+    ```
+
+    if your build fails with import error for python-pyasn1 or rsa:
+    ```
+    ImportError: cannot import name opentype
+    [ERROR] Failed to make metadata and store container for: container-hello_world:master
+    ``
+    you may not have latest version of the packages. use pip to install them (specially in ci and factotum instances):
+
+    ```
+    sudo pip install pyasn1_modules
+    sudo pip install rsa
+    ```
+    yum may not install the latest version of pyasn1_modules.
+
+
 14. Navigate to your `ci` instance (e.g. http://\<your-ci-instance\>:8080) to validate that the jenkins job was configured
 
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-jenkins.png|alt=jenkins]]
@@ -297,6 +343,12 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
 
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-stderr.png|alt=stderr]]
 
+    ### Note: 
+     If you run into issues like:
+    ```
+    Failed to download http://<aws product bucket url>/products/incoming/v0.1/<file>: 404 Client Error: Not Found for url: …
+    ```
+    it could be due to permission issue in aws. Check the permission tab in 'grfn-v2-ops-product-bucket' to ensure you have the same configuration, specially, the policy file (dont forget to edit the bucket name in your policy file). Also download the index.html file from there and add to your bucket (do necessary edits to reflect your bucket)
 ### That's it!
 Congratulations, you've integrated a new job type into your HySDS cluster and successfully executed it.
 
