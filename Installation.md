@@ -23,7 +23,10 @@ Each was taken from the latest head state of all repos at time of release.
    ssh-keygen -t rsa
    cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
    ```
-1. Copy the PEM file that you used to log into the `mozart` instance into ~/.ssh directory.
+1. Copy the PEM file that you used to log into the `mozart` instance into ~/.ssh directory. You can use scp to transfer the file:
+   ```
+   scp -i <PEM file> <PEM filw> ops@<mozart IP>:~/.ssh
+   ```
 1. Ensure the permissions on the PEM file are readable by your account only:
    ```
    chmod 400 <PEM file>

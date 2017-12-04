@@ -116,14 +116,14 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
 11. Create a new repository on github, copy the repo URL, and push your existing hello_world repository. In this example, I created a new repo under my github user account, https://github.com/pymonger/hello_world.git
     ```
-    git remote add origin https://github.com/pymonger/hello_world.git
+    git remote add origin https://github.com/<your github account>/hello_world.git
     git push -u origin master
     Counting objects: 7, done.
     Delta compression using up to 32 threads.
     Compressing objects: 100% (6/6), done.
     Writing objects: 100% (7/7), 794 bytes | 0 bytes/s, done.
     Total 7 (delta 0), reused 0 (delta 0)
-    To https://github.com/pymonger/hello_world.git
+    To https://github.com/<your github account>/hello_world.git
      * [new branch]      master -> master
     Branch master set up to track remote branch master from origin.
     ```
@@ -135,7 +135,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     If it is not running, run `./start.sh`.
 13. Now we need to configure our new job type for continuous integration and deployment. Since we're still developing this job type, we'll configure it using the master branch instead of release tags
     ```
-    ./add_ci_job-branch.sh https://github.com/pymonger/hello_world.git master s3 1001 1001
+    ./add_ci_job-branch.sh https://github.com/<your github account>/hello_world.git master s3 1001 1001
     ```
     You should have output similar to the following
     ```
