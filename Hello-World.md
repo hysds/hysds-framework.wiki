@@ -167,7 +167,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     run('java -jar %s/war/WEB-INF/jenkins-cli.jar -s http://localhost:8080 -http -auth %s:%s reload-configuration' %(ctx['JENKINS_DIR'], juser,jkey))
     ```
     to:
-    
+
     ```
     run('java -jar %s/war/WEB-INF/jenkins-cli.jar -s http://localhost:8080 reload-configuration' % ctx['JENKINS_DIR'])
     ```
@@ -191,7 +191,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
     ImportError: cannot import name opentype
     [ERROR] Failed to make metadata and store container for: container-hello_world:master
-    ``
+    ```
     you may not have latest version of the packages. use pip to install them (specially in ci and factotum instances):
 
     ```
