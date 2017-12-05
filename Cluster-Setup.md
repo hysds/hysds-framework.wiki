@@ -121,11 +121,14 @@ When installation of the HySDS framework is complete on each of the cluster inst
     "tagline" : "You Know, for Search"
    }
 
-   If not, you need to start ElasticSearch in mozart and grq instances:
+   ```
+
+   If you can not connect to elastic search, you need to start ElasticSearch in mozart and grq instances:
 
    ```
    sudo systemctl start elasticsearch
    ``` 
+    
 1. Update code in environment, updates aws credentials from env var, etc. On the `mozart` instance, run the `update_mozart.sh` script
     ```
     ./update_mozart.sh
