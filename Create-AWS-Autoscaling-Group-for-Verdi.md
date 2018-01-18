@@ -14,7 +14,6 @@ In this tutorial, we create an Autoscaling Group (ASG) for our cluster to automa
    ```
    Then click on `Next: Add Storage`.
 7. Select the security groups that the worker instances will use then click on `Review`.
-   ```
 8. Review all settings and click on `Create launch configuration`.
 9. Select the key pair to use for the instances. You can either create a new one or select an existing key pair. Click on the acknowledgement and then `Crreate launch configuration`.
 10. This create your launch configuration and automatically take you to the `Create Auto Scaling Group` wizard.
