@@ -8,3 +8,4 @@
   - [Datasets Reference](Datasets)
   - [[Puppet Automation]]
   - [[FAQs]]
+  - [[How Tos]]
