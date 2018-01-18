@@ -1,1 +1,1 @@
-- [[Create AWS Autoscaling Group of Verdi instances]]
+- [[Create AWS Autoscaling Group for Verdi]]
