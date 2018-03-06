@@ -164,7 +164,7 @@ $ cat dumby-product-20170101T000000Z-3lx0a.prov_es.json
 Once a PGE is configured to generate a dataset according to the HySDS dataset specification above, users will have to configure HySDS to recognize the new dataset type so that they get ingested properly into the system.
 
 ## datasets JSON config
-The `datasets.json` configuration file is centrally stored at some location (usually on the mozart instance in the `hysds_cluster_setup/files` directory) and is published to a repository where instantiating workers can pull from. At job execution time, the `datasets.json` configuration file is placed in the work directory of the job for the dataset recognition step. The format for `datasets.json` is:
+The `datasets.json` configuration file is centrally stored at some location (usually on the mozart instance in the ops user's `~/.sds/files` directory) and is published to a repository where instantiating workers can pull from. At job execution time, the `datasets.json` configuration file is placed in the work directory of the job for the dataset recognition step. The format for `datasets.json` is:
 ```
 {
   "datasets": [

@@ -89,9 +89,9 @@ In this tutorial, we continue where we left off in integrating our first job typ
        raise RecognizerError("No dataset configured for %s. Check %s." % (path, self.dataset_file))
    hysds.recognize.RecognizerError: No dataset configured for /home/ops/mozart/ops/hello_world/hello_world-product-20170907T141956.052530118Z-8d5a7. Check /home/ops/mozart/etc/datasets.json.
    ```
-6. Let's configure our new dataset so that it can be recognized by our HySDS cluster. Since we want to ensure all nodes in our cluster is able to recognize this new dataset, we need to make updates to the `datasets.json` file in `hysds_cluster_setup`. Still on `mozart`
+6. Let's configure our new dataset so that it can be recognized by our HySDS cluster. Since we want to ensure all nodes in our cluster is able to recognize this new dataset, we need to make updates to the `datasets.json` file in `~/.sds/files`. Still on `mozart`
    ```
-   cd ~/hysds_cluster_setup/files
+   cd ~/.sds/files
    ```
    edit the datasets.json file
    ```
@@ -152,11 +152,10 @@ In this tutorial, we continue where we left off in integrating our first job typ
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-dataset_ingest.png|alt=dataset]]
 10. Now that we've verified that the new dataset is recognized by the system, let's push the updates to the rest of the system. On `mozart`
     ```
-    cd ~/hysds_cluster_setup
-    ./stop.sh
-    ./update.sh
-    ./ship_verdi_code_bundle.sh
-    ./start.sh
+    sds stop all
+    sds update all
+    sds ship
+    sds start
     ```
 
 ### That's it!
