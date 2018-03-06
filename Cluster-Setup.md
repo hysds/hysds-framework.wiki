@@ -115,18 +115,24 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    sudo systemctl start elasticsearch
    ``` 
     
-1. Update all HySDS component instances:
+1. Update all HySDS components:
     ```
     sds update all
     ```
     If you receive any errors, they will need to be addressed.
-1. Start up all HySDS component services:
+1. Start up all HySDS components:
     ```
     sds start all
     ```
-1. View status of HySDS component services:
+1. View status of HySDS components and services:
     ```
     sds status all
+    ```
+1. Install the latest `lightweight-jobs` core HySDS package:
+    ```
+    cd /tmp
+    wget https://github.com/hysds/lightweight-jobs/releases/download/v0.0.1-beta.2/container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
+    sds pkg import container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
     ```
 
 ### Next Steps

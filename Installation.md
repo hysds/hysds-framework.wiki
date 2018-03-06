@@ -59,6 +59,9 @@ Each was taken from the latest head state of all repos at time of release.
    v2.0.0-beta.3
    v2.1.0-beta.0
    v2.1.0-beta.1
+   v2.1.0-beta.2
+   v2.1.0-beta.3
+   v2.1.0-beta.4
    ```
 1. Install the HySDS release you want to install (e.g. v2.1.0-beta.1) for the mozart component
    ```
@@ -66,7 +69,7 @@ Each was taken from the latest head state of all repos at time of release.
 
    e.g.
    
-   $ ./install.sh mozart -r v2.1.0-beta.1
+   $ ./install.sh mozart -r v2.1.0-beta.4
    ```
    You could also install the development version which pulls the master branch of each HySDS repo:
    ```
