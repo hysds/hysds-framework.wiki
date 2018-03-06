@@ -129,13 +129,16 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
 12. Ensure that your HySDS cluster is up and running
     ```
-    cd ~/hysds_cluster_setup
-    fab -f cluster.py -R mozart,metrics,grq,factotum,verdi,ci status
+    sds status
     ```
-    If it is not running, run `./start.sh`.
+    If it is not running, run `sds start all`.
 13. Now we need to configure our new job type for continuous integration and deployment. Since we're still developing this job type, we'll configure it using the master branch instead of release tags
     ```
-    ./add_ci_job-branch.sh https://github.com/<your github account>/hello_world.git master s3 1001 1001
+    sds ci add_job https://github.com/<your github account>/hello_world.git s3 $UID $(id -g) -b master
+    ```
+    If jenkins needs to use an OAuth token to access the repo, specify the `-k` option and ensure that `GIT_OAUTH_TOKEN` was specified in `$HOME/.sds/config`:
+    ```
+    sds ci add_job https://github.com/<your github account>/hello_world.git s3 $UID $(id -g) -b master -k
     ```
     You should have output similar to the following
     ```
@@ -233,8 +236,8 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
 17. Now let's try to run our hello_world job type using the Dataset Faceted Search interface (aka `tosca`) running on the `grq` instance. First, let's ingest a dataset so that we have at least 1 dataset in our catalog. On the `mozart` instance run
     ```
-    cd ~/hysds_cluster_setup/files
     source ~/mozart/bin/activate
+    cd ~/.sds/files
     ~/mozart/ops/hysds/scripts/ingest_dataset.py AOI_sacramento_valley ~/mozart/etc/datasets.json
     ```
 18. Navigate to your `grq` instance (e.g. http://\<your-grq-instance\>/search) to validate that the AOI dataset was ingested
@@ -260,30 +263,14 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-rabbitmq.png|alt=rabbitmq]]
 
     It will be stuck in the `job-queued` because there are no workers configured to process jobs from the "job_worker-small" queue. 
-21. Let's configure your `factotum` instance to start up a worker that will pull jobs from the "job_worker-small" queue. On your `mozart` instance, change directory back to your `hysds_cluster_setup` and take a look at the line in `update_factotum.sh` that provisions the `supervisord.conf` configuration
+21. Let's configure your `factotum` instance to start up a worker that will pull jobs from the "job_worker-small" queue. What we will do is copy the default supervisord.conf template for factotum to `~/.sds/files`, and modify it to include start up of `celery` workers for the `job_worker-small` queue:
     ```
-    cd ~/hysds_cluster_setup
-    grep supervisord update_factotum.sh
+    cd ~/.sds/files
+    cp ~/mozart/ops/hysds/configs/supervisord.conf.factotum .
     ```
-    You should see the following output
+    Edit the `supervisord.conf.factotum` file
     ```
-    fab -f cluster.py -R factotum rm_rf:~/verdi/etc/supervisord.conf || check_error rm_rf
-    fab -f cluster.py -R factotum send_template:supervisord.conf.factotum,~/verdi/etc/supervisord.conf,~/mozart/ops/hysds/configs/supervisor || check_error send_template
-    ```
-    In the first line, the `mozart` instance logs into the instance[s] designated with the `factotum` role (e.g. the option "-R factotum") and removes the `supervisord.conf` file at `~/verdi/etc/supervisord.conf`. 
-    The second line writes a new `supervisord.conf` file at `~/verdi/etc/supervisord.conf` (the 2nd arg) using the named template `supervisord.conf.factotum` (1st arg) located in the the template directory `~/mozart/ops/hysds/configs/supervisor` (3rd arg).
-    What we will do then is copy the template to `~/hysds_cluster_setup/files`, modify it to include start up of `celery` workers for the `job_worker-small` queue, update the `update_factotum.sh` script to use `~/hysds_cluster_setup/files` for the template directory
-    ```
-    cp ~/mozart/ops/hysds/configs/supervisor/supervisord.conf.factotum files/
-    vi update_factotum.sh
-    ```
-    Change the template directory for `supervisord.conf.factotum` and save
-    ```
-    fab -f cluster.py -R factotum send_template:supervisord.conf.factotum,~/verdi/etc/supervisord.conf,~/hysds_cluster_setup/files || check_error send_template
-    ```    
-    Edit the `files/supervisord.conf.factotum` file
-    ```
-    vi files/supervisord.conf.factotum
+    vi ~/.sds/files/supervisord.conf.factotum
     ```
     append the following lines to the bottom of the file and save
     ```
@@ -302,28 +289,26 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
 22. Since there are no jobs running in your cluster, we can safely update the factotum instance
     ```
-    ./stop_factotum.sh
+    sds stop factotum
     ```
     Check the status of `supervisord` on factotum
     ```
-    fab -f cluster.py -R factotum status
+    sds status factotum
     ```
     We're ready to update if it shows
     ```
-    [172.31.6.173] Executing task 'status'
-    [172.31.6.173] run: supervisorctl status
-    [172.31.6.173] out: unix:///home/ops/verdi/run/supervisor.sock no such file
-    [172.31.6.173] out: 
-
-
-    Done.
+    ########################################
+    factotum
+    ########################################
+    [100.64.106.64] Executing task 'status'
+    Supervisord is not running on factotum.
     ```
-    Finally run `update_factotum.sh` and `start_factotum.sh`
+    Finally update and start up factotum:
     ```
-    ./update_factotum.sh
-    ./start_factotum.sh
+    sds update factotum
+    sds start factotum
     ```
-    Rerun `fab -f cluster.py -R factotum status` to verify that your new worker for `job_worker-small` is `RUNNING`
+    Rerun `sds status factotum` to verify that your new worker for `job_worker-small` is `RUNNING`
     ```
     [172.31.6.173] out: job_worker-small:job_worker-small-00       RUNNING   pid 20200, uptime 0:00:25
     ```
