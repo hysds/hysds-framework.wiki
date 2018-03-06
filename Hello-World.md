@@ -266,7 +266,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
 21. Let's configure your `factotum` instance to start up a worker that will pull jobs from the "job_worker-small" queue. What we will do is copy the default supervisord.conf template for factotum to `~/.sds/files`, and modify it to include start up of `celery` workers for the `job_worker-small` queue:
     ```
     cd ~/.sds/files
-    cp ~/mozart/ops/hysds/configs/supervisord.conf.factotum .
+    cp ~/mozart/ops/hysds/configs/supervisor/supervisord.conf.factotum .
     ```
     Edit the `supervisord.conf.factotum` file
     ```
