@@ -10,7 +10,7 @@ For definitions of terminology used, please refer to our [terminology reference]
   1. `ci` - https://github.com/hysds/puppet-cont_int
 
 ## Install HySDS framework on each instance
-The latest releases are here: https://github.com/hysds/hysds-framework/releases
+The latest releases are here: https://github.com/hysds/hysds-framework/releases.
 Each was taken from the latest head state of all repos at time of release.
 
 ### Install HySDS framework on mozart
