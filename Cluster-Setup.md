@@ -6,7 +6,8 @@ When installation of the HySDS framework is complete on your `mozart` instance (
 1. Configure your cluster parameters using `sdscli`:
    The `sdscli` repo was installed on you `mozart` instance during [[Installation]]. Configure your cluster by running:
    ```
-   cd $HOME
+   cd ~
+   source ~/mozart/bin/activate
    sds configure
    ```
 1. The `sds configure` command will prompt you for your cluster parameters. A description of the parameters with examples is provided below
