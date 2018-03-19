@@ -151,3 +151,4 @@ When installation of the HySDS framework is complete on your `mozart` instance (
 
 ### Next Steps
 Now that you have your HySDS cluster configured, continue on to **[[Hello World]].**
+To configure Autoscaling groups for your HySDS cluster, continue on to **[[Create-AWS-Autoscaling-Group-for-Verdi]]**.
