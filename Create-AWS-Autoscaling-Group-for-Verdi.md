@@ -1,26 +1,73 @@
 # Setting up an AWS Autoscaling Group for Verdi (worker) fleet
 For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
-In this tutorial, we create an Autoscaling Group (ASG) for our cluster to automatically scale out the number of worker instances based on a custom metric, i.e. JobsWaiting or JobsWaitingPerInstance. We assume that you have an AWS account, have familiarity with using the AWS dashboard and have configured your HySDS cluster in EC2.
+In this tutorial, we use the `sdscli` to create Autoscaling Group (ASG) for our cluster to automatically scale out the number of worker instances based on a custom target tracking metric, i.e. JobsWaitingPerInstance. We assume that you have an AWS account, have configured your HySDS cluster in EC2 and have completed cluster setup per **[[Cluster Setup]]**.
 
-1. Log into your AWS account and navigate to the EC2 service. On the left panel, click on the `AMIs` link. You should see the list of AMIs under your account. Look for your `verdi` AMI and note the AMI ID. 
-2. Now click on `Auto Scaling Groups` in the left panel. Click on the `Create Auto Scaling group` button at the top. This will take you to a step-by-step wizard.
-3. Select `Create a new launch configuration` and click on `Next Step`.
-4. Click on the `My AMIs` tab on the left and paste in the AMI ID you noted in step 1 into the `Search my AMIs` text box. Press enter. Click on `Select` next to the AMI.
-5. Select the instance type you would like to use for your workers and click on `Next: Configure details`.
-6. Name the launch configuration, e.g. my-verdi-lc. Optionally, if you're going to use the spot market, click on `Request Spot Instances` and enter your maximum price. Finally click on the `Advanced Details` link to show the `User data` textarea. Ensure that `As text` is selected. Paste in the bundle url to your code bundle that was shipped out by mozart during the initial cluster setup. For example, if your code bundle was published to s3://death-valley-code-bucket/dumby-ops.tbz2, add the following to the textarea:
+1. Log into `mozart` instance and source the mozart virtual environment:
    ```
-   BUNDLE_URL=s3://death-valley-code-bucket/dumby-ops.tbz2
+   source ~/mozart/bin/activate
    ```
-   Then click on `Next: Add Storage`.
-7. Select the security groups that the worker instances will use then click on `Review`.
-8. Review all settings and click on `Create launch configuration`.
-9. Select the key pair to use for the instances. You can either create a new one or select an existing key pair. Click on the acknowledgement and then `Crreate launch configuration`.
-10. This create your launch configuration and automatically take you to the `Create Auto Scaling Group` wizard.
-11. Name the group, e.g. my-verdi-ag, and set the group size to 0. Select the network to use and click on the `Subnet` text box to select all the subnets you want the ASG to create instances in. Click on `Next: Configure scaling policies`.
-12. Add any notifications you may want and click on `Next: Configure Tags`.
-13. Add any tags you may want the instances to have then click on `Review`.
-14. Review the settings then click on `Create Auto Scaling group`.
+1. Run `sdscli` command to create cloud autoscaling groups for your cluster:
+   ```
+   sds cloud asg create   
+   ```
+
+   The command will prompt you for information needed to create the launch configurations and autoscaling groups:
+   ```
+   Current verdi AMIs are:
+   
+   0. SWOT PCM VERDI 2017-09-26 - ami-12345678 (2017-09-26T20:28:48.000Z)
+   1. CentOS 7 SWOT Verdi 2017-10-04 - ami-12345679 (2017-10-04T03:23:59.000Z)
+   2. CentOS 7 SWOT Verdi 2017-12-11 - ami-12345677 (2017-12-11T22:56:59.000Z)
+   3. CentOS 7 SWOT Verdi 2017-12-15 - ami-12345676 (2017-12-15T01:51:23.000Z)
+   4. CentOS 7 SWOT Verdi 2018-02-14 - ami-12345675 (2018-02-14T19:28:26.000Z)
+   
+   Select verdi AMI to use for launch configurations: 4
+   Current key pairs are:
+   
+   0. gman-test
+   1. gman
+   2. pcmdev
+   
+   Select key pair to use for launch configurations: 0
+   Current security groups are:
+   
+   0. vpc-12345678 - PCM Factotum and CI - sg-12345678
+   1. vpc-12345678 - default - sg-12345679
+   2. vpc-12345678 - Verdi - sg-12345670
+   
+   Select security groups to use for launch configurations (space between each selected): 1 2
+   ########################################
+   Configuring autoscaling group:
+   gman-swot-asg-r1-swot-dev
+   ########################################
+   Refer to https://www.ec2instances.info/ and enter instance type to use for launch configuration: c3.xlarge
+   Do you want to use spot instances [y/n]: y
+   Enter spot price bid: 0.21
+   Created launch configuration gman-swot-asg-r1-swot-dev-c3.xlarge-spot-0.21-launch-config.
+   Created autoscaling group gman-swot-asg-r1-swot-dev
+   Added target tracking scaling policy gman-swot-asg-r1-swot-dev-large-target-tracking to gman-swot-asg-r1-swot-dev
+   Added target tracking scaling policy gman-swot-asg-r1-swot-dev-small-target-tracking to gman-swot-asg-r1-swot-dev
+   ########################################
+   Configuring autoscaling group:
+   gman-swot-asg-r1-swot_urgent-dev
+   ########################################
+   Refer to https://www.ec2instances.info/ and enter instance type to use for launch configuration: c3.xlarge
+   Do you want to use spot instances [y/n]: y
+   Enter spot price bid: 0.21
+   Created launch configuration gman-swot-asg-r1-swot_urgent-dev-c3.xlarge-spot-0.21-launch-config.
+   Created autoscaling group gman-swot-asg-r1-swot_urgent-dev
+   Added target tracking scaling policy gman-swot-asg-r1-swot_urgent-dev-large-target-tracking to gman-swot-asg-r1-swot_urgent-dev
+   Added target tracking scaling policy gman-swot-asg-r1-swot_urgent-dev-small-target-tracking to gman-swot-asg-r1-swot_urgent-dev
+   ```
+1. Navigate to your AWS dashboard and check that the Autoscaling groups and launch configurations were created fine:
+
+   [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/sdscli-autoscaling_groups.png|alt=autoscaling]]
+
+   [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/sdscli-launch_configs.png|alt=launch_configs]]
+
+1. Note that the min/max/desired values for the Autoscaling groups are set to 0 by default. Modify them accordingly to allow scale up.
+   
 
 ### That's it!
 Congratulations, you've created an ASG for your HySDS cluster. Next step is to add scaling policies to the ASG.
