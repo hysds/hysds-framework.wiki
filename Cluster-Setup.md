@@ -135,7 +135,7 @@ When installation of the HySDS framework is complete on your `mozart` instance (
     wget https://github.com/hysds/lightweight-jobs/releases/download/v0.0.1-beta.2/container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
     sds pkg import container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
     ```
-1. Import latest `verdi` docker image:
+1. Import latest `verdi` docker image from dockerhub:
     ```
     docker pull hysds/verdi:latest
     ```
