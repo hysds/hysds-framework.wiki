@@ -80,14 +80,14 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    | VERDI_TAG | docker tag for `verdi` docker image | 20170824 |
    | VERDI_UID | UID of ops user on `ci` instance; used to sync UID upon docker image creation | 1001 |
    | VERDI_GID | GID of ops user on `ci` instance; used to sync GID upon docker image creation | 1001 |
-   | AUTOSCALE_WORKER_NAME | tag value to use for autoscaling workers; currently not used | ops-autoscale-verdi-worker |
-   | PROJECTS | space-delimited list of projects to create code bundles for | "dumby dumby_urgent" |
-   | MONITORED_QUEUE | name of HySDS worker queue to monitor using CloudWatch custom metrics (for triggering of AutoScale groups | dumby-job_worker-large |
+   | AUTOSCALE_GROUP | prefix to use for naming autoscaling groups | e.g. my-test-autoscaling-group |
+   | PROJECTS | space-delimited list of projects to create code/config bundles for | "dumby dumby_urgent" |
+   | VENUE | unique tag name to differentiate this HySDS cluster from others | e.g. ops or dev or oasis or test |
    | PROVES_URL | url to PROV-ES server (optional) | https://prov-es.jpl.nasa.gov/beta |
    | PROVES_IMPORT_URL | PROV-ES API url for import of PROV-ES documents (optional) | https://prov-es.jpl.nasa.gov/beta/api/v0.1/prov_es/import/json |
    | DATASETS_CFG | location of [datasets configuration](https://github.com/hysds/hysds-framework/wiki/Datasets#dataset-configuration-how-to-configure-hysds-to-recognize-a-dataset-for-ingest) on workers | /home/ops/verdi/etc/datasets.json |
    | SYSTEM_JOBS_QUEUE | name of queue to use for system jobs | system-jobs-queue |
-   | GIT_OAUTH_TOKEN | Github OAuth token to use on `ci` instance when checking out code for continuous integration | \<token\> |
+   | GIT_OAUTH_TOKEN | optional Github OAuth token to use on `ci` instance when checking out code for continuous integration (optional) | \<token\> |
 1. Make sure elasticsearch is up on the mozart and grq instances. You can run the following command to check:
    ```
    curl 'http://<mozart/grq ip>:9200/?pretty'
