@@ -76,8 +76,8 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    | AWS_REGION | AWS region for S3 bucket for code/config bundle and docker image repository | us-west-2 |
    | S3_ENDPOINT | S3 endpoint for the AWS_REGION | s3-us-west-2.amazonaws.com |
    | CODE_BUCKET | bucket name for code/config bundle and docker image repository | ops-code-bucket |
-   | VERDI_PRIMER_IMAGE | S3 url to `verdi` docker image in CODE_BUCKET | s3://ops-code-bucket/hysds-verdi-20170824.tar.gz |
-   | VERDI_TAG | docker tag for `verdi` docker image | 20170824 |
+   | VERDI_PRIMER_IMAGE | S3 url to `verdi` docker image in CODE_BUCKET | s3://ops-code-bucket/hysds-verdi-latest.tar.gz |
+   | VERDI_TAG | docker tag for `verdi` docker image | latest |
    | VERDI_UID | UID of ops user on `ci` instance; used to sync UID upon docker image creation | 1001 |
    | VERDI_GID | GID of ops user on `ci` instance; used to sync GID upon docker image creation | 1001 |
    | AUTOSCALE_GROUP | prefix to use for naming autoscaling groups | e.g. my-test-autoscaling-group |
@@ -134,6 +134,19 @@ When installation of the HySDS framework is complete on your `mozart` instance (
     cd /tmp
     wget https://github.com/hysds/lightweight-jobs/releases/download/v0.0.1-beta.2/container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
     sds pkg import container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
+    ```
+1. Import latest `verdi` docker image:
+    ```
+    docker pull hysds/verdi:latest
+    ```
+1. Export `verdi` docker image:
+    ```
+    docker save hysds/verdi:latest > hysds-verdi-latest.tar
+    pigz -f hysds-verdi-latest.tar
+    ```
+1. Copy `verdi` docker image to code bucket (`CODE_BUCKET` as specified during `sds configure`). Ensure `VERDI_PRIMER_IMAGE` url is consistent:
+    ```
+    aws s3 cp hysds-verdi-latest.tar.gz s3://<CODE_BUCKET>/hysds-verdi-latest.tar.gz
     ```
 
 ### Next Steps
