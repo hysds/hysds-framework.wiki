@@ -70,4 +70,4 @@ In this tutorial, we use the `sdscli` to create Autoscaling Group (ASG) for our 
    
 
 ### That's it!
-Congratulations, you've created an ASG for your HySDS cluster. Next step is to add scaling policies to the ASG.
+Congratulations, you've created Autoscaling groups for your HySDS cluster's worker fleets.
