@@ -129,22 +129,12 @@ When installation of the HySDS framework is complete on your `mozart` instance (
     ```
     sds status all
     ```
-1. Install the latest `lightweight-jobs` core HySDS package:
+1. During installation, the latest versions of the `lightweight-jobs` core HySDS package and the `verdi` docker image was downloaded. Next we import the `lightweight-jobs` package:
     ```
-    cd /tmp
-    wget https://github.com/hysds/lightweight-jobs/releases/download/v0.0.1-beta.2/container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
-    sds pkg import container-hysds_lightweight-jobs.v0.0.1-beta.2.sdspkg.tar
+    cd ~/mozart/pkgs
+    sds pkg import container-hysds_lightweight-jobs.*.sdspkg.tar
     ```
-1. Import latest `verdi` docker image from dockerhub:
-    ```
-    docker pull hysds/verdi:latest
-    ```
-1. Export `verdi` docker image:
-    ```
-    docker save hysds/verdi:latest > hysds-verdi-latest.tar
-    pigz -f hysds-verdi-latest.tar
-    ```
-1. Copy `verdi` docker image to code bucket (`CODE_BUCKET` as specified during `sds configure`). Ensure `VERDI_PRIMER_IMAGE` url is consistent:
+1. Finally we copy the `verdi` docker image to the code bucket (`CODE_BUCKET` as specified during `sds configure`). Ensure `VERDI_PRIMER_IMAGE` url is consistent:
     ```
     aws s3 cp hysds-verdi-latest.tar.gz s3://<CODE_BUCKET>/hysds-verdi-latest.tar.gz
     ```
