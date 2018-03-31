@@ -160,3 +160,7 @@ In this tutorial, we continue where we left off in integrating our first job typ
 
 ### That's it!
 Congratulations, you've integrated a new dataset type into your HySDS cluster.
+
+To configure Autoscaling groups for your HySDS cluster, continue on to **[[Create-AWS-Autoscaling-Group-for-Verdi]]**.
+
+To configure a staging area for your HySDS cluster, continue on to **[[Create-AWS-Resources-for-Staging-Area]]**.
