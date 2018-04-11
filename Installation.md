@@ -8,7 +8,7 @@ For definitions of terminology used, please refer to our [terminology reference]
   1. `grq` - https://github.com/hysds/puppet-grq
   1. `factotum` - https://github.com/hysds/puppet-factotum
   1. `ci` - https://github.com/hysds/puppet-cont_int
-- Ensure that the same SSH keypair is used for all 5 of the instances.
+- Ensure that the same SSH keypair is used for all 5 of the instances. You should be able to ssh into any of your instances using the PEM key file of this SSH keypair.
 
 ## Install HySDS framework on each instance
 The latest releases are here: https://github.com/hysds/hysds-framework/releases.
@@ -18,11 +18,6 @@ Each was taken from the latest head state of all repos at time of release.
 1. Log into your `mozart` instance
    ```
    ssh -i <PEM file> ops@<mozart IP>
-   ```
-1. Create ssh private/public keys for automating deployment and append the contents of the public key generated to ~/.ssh/authorized_keys
-   ```
-   ssh-keygen -t rsa
-   cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
    ```
 1. Copy the PEM file that you used to log into the `mozart` instance into ~/.ssh directory. You can use scp to transfer the file:
    ```
