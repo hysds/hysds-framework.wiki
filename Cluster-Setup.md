@@ -32,7 +32,7 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    | OPS_HOME | ops account home directory on HySDS cluster instances | /home/ops or /data/home/hysdsops |
    | OPS_PASSWORD_HASH | sha224sum password hash for ops user account login to HySDS web interfaces | output of `echo -n mypassword \| sha224sum` |
    | LDAP_GROUPS | comma-separated list of LDAP groups to use for user authentication into HySDS web interfaces | hysds-v2,aria.users,ariamh |
-   | KEY_FILENAME | private ssh key to use for logging into other cluster instances; used for deployment via fabric | /home/ops/.ssh/id_rsa |
+   | KEY_FILENAME | private ssh key to use for logging into other cluster instances; used for deployment via fabric | /home/ops/.ssh/my_cloud_keypair.pem |
    | JENKINS_USER | account on `ci` instance that owns and runs the Jenkins CI server | jenkins |
    | JENKINS_DIR | location of the Jenkins HOME directory (where jobs/ directory is located) | /var/lib/jenkins |
    | METRICS_PVT_IP | private IP address of `metrics` instance | 100.64.134.153 |
