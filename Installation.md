@@ -8,6 +8,7 @@ For definitions of terminology used, please refer to our [terminology reference]
   1. `grq` - https://github.com/hysds/puppet-grq
   1. `factotum` - https://github.com/hysds/puppet-factotum
   1. `ci` - https://github.com/hysds/puppet-cont_int
+- Ensure that the same SSH keypair is used for all 5 of the instances.
 
 ## Install HySDS framework on each instance
 The latest releases are here: https://github.com/hysds/hysds-framework/releases.
