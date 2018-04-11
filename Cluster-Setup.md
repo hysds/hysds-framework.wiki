@@ -115,7 +115,7 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    ```
    sudo systemctl start elasticsearch
    ``` 
-1. Ensure `mozart` component can connect to other components over ssh using the configured `KEY_FILENAME`. If correctly configured, the `sds status all` command should show that the `supervisord` daemon is not running on any of the components like below:
+1. Ensure `mozart` component can connect to other components over ssh using the configured `KEY_FILENAME`. If correctly configured, the `sds status all` command should show that it was able to ssh into each component to check that the `supervisord` daemon was not running like below:
     ```
     sds status all
     ########################################
@@ -166,7 +166,7 @@ When installation of the HySDS framework is complete on your `mozart` instance (
     Aborting.
     One or more hosts failed while executing task 'status'
     ```
-    then there is an issue with the configured `KEY_FILENAME` or the `authorized_keys` file under the component's `~/.ssh` directory for user `OPS_USER`. Resolve this issue before continuing on.
+    then there is an issue with the configured `KEY_FILENAME` on `mozart` or the `authorized_keys` file under the component's `~/.ssh` directory for user `OPS_USER`. Resolve this issue before continuing on.
 1. Update all HySDS components:
     ```
     sds update all
