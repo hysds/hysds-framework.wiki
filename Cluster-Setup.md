@@ -115,7 +115,58 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    ```
    sudo systemctl start elasticsearch
    ``` 
-    
+1. Ensure `mozart` component can connect to other components over ssh using the configured `KEY_FILENAME`. If correctly configured, the `sds status all` command should show that the `supervisord` daemon is not running on any of the components like below:
+    ```
+    sds status all
+    ########################################
+    grq
+    ########################################
+    [100.64.106.214] Executing task 'status'
+    Supervisord is not running on grq.
+    ########################################
+    mozart
+    ########################################
+    [100.64.106.38] Executing task 'status'
+    Supervisord is not running on mozart.
+    ########################################
+    metrics
+    ########################################
+    [100.64.106.140] Executing task 'status'
+    Supervisord is not running on metrics.
+    ########################################
+    factotum
+    ########################################
+    [100.64.106.64] Executing task 'status'
+    Supervisord is not running on factotum.
+    ########################################
+    ci
+    ########################################
+    [100.64.106.220] Executing task 'status'
+    Supervisord is not running on ci.
+    ########################################
+    verdi
+    ########################################
+    [100.64.106.220] Executing task 'status'
+    Supervisord is not running on verdi.
+    ```
+    Otherwise if any of the components show the following error, for example for the grq component:
+    ```
+    ########################################
+    grq
+    ########################################
+    [100.64.106.214] Executing task 'status'
+
+    Fatal error: Needed to prompt for a connection or sudo password (host: 100.64.106.214), but abort-on-prompts was set to True
+
+    Aborting.
+    Needed to prompt for a connection or sudo password (host: 100.64.106.214), but abort-on-prompts was set to True
+
+    Fatal error: One or more hosts failed while executing task 'status'
+
+    Aborting.
+    One or more hosts failed while executing task 'status'
+    ```
+    then there is an issue with the configured `KEY_FILENAME` or the `authorized_keys` file under the component's `~/.ssh` directory for user `OPS_USER`. Resolve this issue before continuing on.
 1. Update all HySDS components:
     ```
     sds update all
