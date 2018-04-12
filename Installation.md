@@ -9,8 +9,9 @@ For definitions of terminology used, please refer to our [terminology reference]
   1. `factotum` - https://github.com/hysds/puppet-factotum (`c3.xlarge`)
   1. `ci` - https://github.com/hysds/puppet-cont_int (`c3.xlarge`)
 - The following table lists the minimum and ideal CPU and memory requirements for each component instance. Use instance types that at least cover the minimum if running HySDS in a test or development environment. If you're running HySDS in operations or at large scale (500-8000 `verdi` worker instances), then the ideal CPU and memory requirements should be met:
+
    | component | minimum CPU | minimum memory (GB) | minimum instance type | ideal CPU | ideal memory (GB) | ideal instance type |
-   | --------- | ----------- | -------------- | --------------------- | --------- | ------------ | ------------------- |
+   | --------- | ----------- | ------------------- | --------------------- | --------- | ----------------- | ------------------- |
    | mozart | 4 | 30 | AWS: r4.xlarge; GCP: n1-standard-8; Azure: E4 v3 | 32 | 208 | AWS: r4.8xlarge; GCP: n1-highmem-32; Azure: E32 v3 |
    | metrics | 4 | 30 | AWS: r4.xlarge; GCP: n1-standard-8; Azure: E4 v3 | 32 | 208 | AWS: r4.8xlarge; GCP: n1-highmem-32; Azure: E32 v3 |
    | grq | 4 | 30 | AWS: r4.xlarge; GCP: n1-standard-8; Azure: E4 v3 | 32 | 208 | AWS: r4.8xlarge; GCP: n1-highmem-32; Azure: E32 v3 |
