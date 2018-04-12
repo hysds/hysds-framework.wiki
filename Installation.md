@@ -10,6 +10,7 @@ For definitions of terminology used, please refer to our [terminology reference]
   1. `ci` - https://github.com/hysds/puppet-cont_int
 - The following tables list the CPU and memory requirements for each component instance based on the scope of the HySDS cluster: `minimum`, `development`, `operations`:
   - `minimum` - Uses instance types that cover the minimum CPU and memory requirements for running HySDS in a test environment such as this user guide
+
    | component | CPU | memory (GB) | instance type |
    | --------- | --- | ----------- | ------------- |
    | mozart | 2 | 7 | AWS: `m3.large`; GCP: `n1-standard-2`; Azure: `D2 v3` |
@@ -18,6 +19,7 @@ For definitions of terminology used, please refer to our [terminology reference]
    | factotum | 2 | 7 | AWS: `m3.large`; GCP: `n1-standard-2`; Azure: `D2 v3` |
    | ci | 2 | 7 | AWS: `m3.large`; GCP: `n1-standard-2`; Azure: `D2 v3` |
   - `development` - Uses instance types that cover the CPU and memory requirements for running HySDS in a development environment
+
    | component | CPU | memory (GB) | instance type |
    | --------- | --- | ----------- | ------------- |
    | mozart | 4 | 30 | AWS: `r4.xlarge`; GCP: `n1-standard-8`; Azure: `E4 v3` |
@@ -26,6 +28,7 @@ For definitions of terminology used, please refer to our [terminology reference]
    | factotum | 4 | 15 | AWS: `m3.xlarge`; GCP: `n1-standard-4`; Azure: `B4MS` |
    | ci | 4 | 15 | AWS: `m3.xlarge`; GCP: `n1-standard-4`; Azure: `B4MS` |
   - `optimal` - Uses instance types that cover the CPU and memory requirements for running HySDS in an operational environment or at large scale (500-8000 `verdi` worker instances)
+
    | component | CPU | memory (GB) | instance type |
    | --------- | --- | ----------- | ------------- |
    | mozart | 32 | 208 | AWS: `r4.8xlarge`; GCP: `n1-highmem-32`; Azure: `E32 v3` |
