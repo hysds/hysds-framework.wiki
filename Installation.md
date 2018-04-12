@@ -3,20 +3,20 @@ For definitions of terminology used, please refer to our [terminology reference]
 
 ## Prerequisites
 - You should already have provisioned 5 instances each designated for a particular HySDS component. The suggested minimum CPU and memory requirements for each instance should be met (table below). If they are not provisioned to you by an administrator, you can provision them yourself using our puppet modules:
-  1. `mozart` - https://github.com/hysds/puppet-mozart (`r4.xlarge`)
-  1. `metrics` - https://github.com/hysds/puppet-metrics (`r4.xlarge`)
-  1. `grq` - https://github.com/hysds/puppet-grq (`r4.xlarge`)
-  1. `factotum` - https://github.com/hysds/puppet-factotum (`c3.xlarge`)
-  1. `ci` - https://github.com/hysds/puppet-cont_int (`c3.xlarge`)
+  1. `mozart` - https://github.com/hysds/puppet-mozart
+  1. `metrics` - https://github.com/hysds/puppet-metrics
+  1. `grq` - https://github.com/hysds/puppet-grq
+  1. `factotum` - https://github.com/hysds/puppet-factotum
+  1. `ci` - https://github.com/hysds/puppet-cont_int
 - The following table lists the minimum and ideal CPU and memory requirements for each component instance. Use instance types that at least cover the minimum if running HySDS in a test or development environment. If you're running HySDS in operations or at large scale (500-8000 `verdi` worker instances), then the ideal CPU and memory requirements should be met:
 
    | component | minimum CPU | minimum memory (GB) | minimum instance type | ideal CPU | ideal memory (GB) | ideal instance type |
    | --------- | ----------- | ------------------- | --------------------- | --------- | ----------------- | ------------------- |
-   | mozart | 4 | 30 | AWS: r4.xlarge; GCP: n1-standard-8; Azure: E4 v3 | 32 | 208 | AWS: r4.8xlarge; GCP: n1-highmem-32; Azure: E32 v3 |
-   | metrics | 4 | 30 | AWS: r4.xlarge; GCP: n1-standard-8; Azure: E4 v3 | 32 | 208 | AWS: r4.8xlarge; GCP: n1-highmem-32; Azure: E32 v3 |
-   | grq | 4 | 30 | AWS: r4.xlarge; GCP: n1-standard-8; Azure: E4 v3 | 32 | 208 | AWS: r4.8xlarge; GCP: n1-highmem-32; Azure: E32 v3 |
-   | factotum | 4 | 15 | AWS: m3.xlarge; GCP: n1-standard-4; Azure: B4MS | 32 | 60 | AWS: c3.8xlarge; GCP: n1-standard-32; Azure: F32 v2 |
-   | ci | 4 | 15 | AWS: m3.xlarge; GCP: n1-standard-4; Azure: B4MS | 32 | 60 | AWS: c3.8xlarge; GCP: n1-standard-32; Azure: F32 v2 |
+   | mozart | 4 | 30 | AWS: `r4.xlarge`; GCP: `n1-standard-8`; Azure: `E4 v3` | 32 | 208 | AWS: `r4.8xlarge`; GCP: `n1-highmem-32`; Azure: `E32 v3` |
+   | metrics | 4 | 30 | AWS: `r4.xlarge`; GCP: `n1-standard-8`; Azure: `E4 v3` | 32 | 208 | AWS: `r4.8xlarge`; GCP: `n1-highmem-32`; Azure: `E32 v3` |
+   | grq | 4 | 30 | AWS: `r4.xlarge`; GCP: `n1-standard-8`; Azure: `E4 v3` | 32 | 208 | AWS: `r4.8xlarge`; GCP: `n1-highmem-32`; Azure: `E32 v3` |
+   | factotum | 4 | 15 | AWS: `m3.xlarge`; GCP: `n1-standard-4`; Azure: `B4MS` | 32 | 60 | AWS: `c3.8xlarge`; GCP: `n1-standard-32`; Azure: `F32 v2` |
+   | ci | 4 | 15 | AWS: `m3.xlarge`; GCP: `n1-standard-4`; Azure: `B4MS` | 32 | 60 | AWS: `c3.8xlarge`; GCP: `n1-standard-32`; Azure: `F32 v2` |
 - Ensure that the same SSH keypair is used for all 5 of the instances. You should be able to ssh into any of your instances using the PEM key file of this SSH keypair.
 - You should already have provisioned 2 buckets from a cloud vendor (e.g. AWS S3, Azure Blob, Google Cloud Storage) 
   - one for code and configuration (`CODE_BUCKET`), e.g. s3://my-code-bucket
