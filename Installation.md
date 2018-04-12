@@ -9,7 +9,7 @@ For definitions of terminology used, please refer to our [terminology reference]
   1. `factotum` - https://github.com/hysds/puppet-factotum
   1. `ci` - https://github.com/hysds/puppet-cont_int
 - The following tables list the CPU and memory requirements for each component instance based on the scope of the HySDS cluster: `minimum`, `development`, `operations`:
-  - `minimum` - Uses instance types that cover the minimum CPU and memory requirements for running HySDS in a test environment such as this user guide
+  - `minimum` - Uses instance types that cover the bare minimum CPU and memory requirements for running HySDS in a test environment such as this user guide, e.g. [[Hello World]] and [[Hello Dataset]]
 
    | component | CPU | memory (GB) | instance type |
    | --------- | --- | ----------- | ------------- |
