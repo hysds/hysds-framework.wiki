@@ -2,7 +2,7 @@
 For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
 ## Prerequisites
-- You should already have provisioned 5 instances each designated for a particular HySDS component. The suggested minimum CPU and memory requirements for each instance should be met (table below). If they are not provisioned to you by an administrator, you can provision them yourself using our puppet modules:
+- You should already have provisioned 5 instances each designated for a particular HySDS component. The suggested `minimum` CPU and memory requirements for each instance should at least be met (tables below). If they are not provisioned to you by an administrator, you can provision them yourself using our puppet modules:
   1. `mozart` - https://github.com/hysds/puppet-mozart
   1. `metrics` - https://github.com/hysds/puppet-metrics
   1. `grq` - https://github.com/hysds/puppet-grq
