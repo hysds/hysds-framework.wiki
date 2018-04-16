@@ -1,6 +1,27 @@
 # Setting up an AWS Autoscaling Group for Verdi (worker) fleet
 For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
+## Prerequisites
+- You should have already created an `autoscaling` AMI. If it is not provisioned to you by an administrator, you can provision them yourself using our puppet module:
+  - `autoscaling` - https://github.com/hysds/puppet-autoscaling
+
+## Create `verdi` image using the `autoscaling` AMI
+The autoscaling puppet module creates a base `verdi` AMI that is provisioned with bootstrap scripts to automatically configure itself to your HySDS cluster. In order for the instance to bootstrap itself, it need to be populated with your cluster's AWS credentials in order to pull the code/configuration bundle from S3.
+
+1. Log into the AWS dashboard and on the EC2 page, select "AMIs" on the left panel. You should see your `autoscale` AMI listed there if the prerequisites were completed. Click on the checkbox next to it to select it and click "Launch".
+1. Select the `c5.large` instance type and click "Next: Configure Instance Details".
+1. Select the proper VPC under "Network" and click on "Next: Add Storage".
+1. Ensure that there are 3 volumes: the "Root" volume should already be there. If need be, add 2 new EBS volumes. For the first EBS volume, select "/dev/sdb" and set the size to 50GB. Click on the "Delete on Termination" checkbox to ensure that it will be deleted when the insetance is terminated. For the second EBS volume, select "/dev/sdc" and set the size to 100GB. Also make sure that "Deleted on Termination" is checked on for this EBS volume. Finally click on "Next: Add Tags".
+1. Skip adding tags and click on "Next: Configure Security Groups".
+1. Select the "default" security group and all other security groups needed to allow instances to communicate with your HySDS cluster. click on "Review and Launch".
+1. Double check to make sure all parameters are correct and click on "Launch" to create your AMI.
+1. Select the keypair that was used when launching your HySDS cluster instances during [[Installation]]. Click on the acknowledgement and finally the "Launch Instances" button.
+1. Once instance is running, ssh into the instance and configure the AWS credentials of the `ops` user (run `aws configure`). Test that the credential works and can list the buckets in your account (e.g. run `aws s3 ls`).
+1. In the AWS dashboard, select this instance, click on the "Actions" button and navigate to the "Image" submenu and select "Create Image". Name the image "CentOS 7 <project> Verdi <YYYY-MM-DD>" and replace `<project>` with anything you desire to differentiate this AMI with other `verdi` AMIs. Also replace the `<YYYY-MM-DD>` with today's date. Optionally add an image description. 
+1. Ensure that the "Delete on Termination" checkboxes are checked on all 3 volumes/devices: /dev/sda1, /dev/sdb, /dev/sdc. Finally click on "Create Image".
+1. Once the AMI has been created successfully, terminate the instance.
+
+## Create AWS Autoscaling group using the `sdscli`
 In this tutorial, we use the `sdscli` to create Autoscaling Group (ASG) for our cluster to automatically scale out the number of worker instances based on a custom target tracking metric, i.e. JobsWaitingPerInstance. We assume that you have an AWS account, have configured your HySDS cluster in EC2 and have completed cluster setup per **[[Cluster Setup]]**.
 
 1. Log into `mozart` instance and source the mozart virtual environment:
