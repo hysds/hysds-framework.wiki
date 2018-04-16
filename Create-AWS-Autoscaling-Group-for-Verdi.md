@@ -17,7 +17,7 @@ The autoscale puppet module creates a base `verdi` AMI that is provisioned with 
 1. Double check to make sure all parameters are correct and click on "Launch" to create your `autoscale` instance.
 1. Select the keypair that was used when launching your HySDS cluster instances during [[Installation]]. Click on the acknowledgement and finally the "Launch Instances" button.
 1. Once instance is running, ssh into the instance and configure the AWS credentials of the `ops` user (run `aws configure`). Test that the credential works and can list the buckets in your account (e.g. run `aws s3 ls`).
-1. In the AWS dashboard, select this instance, click on the "Actions" button and navigate to the "Image" submenu and select "Create Image". Name the image "CentOS 7 <project> Verdi <YYYY-MM-DD>" and replace `<project>` with anything you desire to differentiate this AMI with other `verdi` AMIs. Also replace the `<YYYY-MM-DD>` with today's date. Optionally add an image description. 
+1. In the AWS dashboard, select this instance, click on the "Actions" button and navigate to the "Image" submenu and select "Create Image". Name the image "CentOS 7 PROJECT Verdi YYYY-MM-DD" and replace `PROJECT` with anything you desire to differentiate this AMI with other `verdi` AMIs. Also replace `YYYY-MM-DD` with today's date. Optionally add an image description. 
 1. Ensure that the "Delete on Termination" checkboxes are checked on all 3 volumes/devices: /dev/sda1, /dev/sdb, /dev/sdc. Finally click on "Create Image".
 1. Once the AMI has been created successfully, terminate the instance.
 
