@@ -18,7 +18,7 @@ This section provides documentation on the core HySDS system.
 | `factotum` | the HySDS component that is a specialized `verdi` instance for processing rule triggers and on-demand requests; may also be used for one-off tasks such as connection-throttled data downloads or data source API querying |
 | `ci` | the HySDS component that provides continuous integration of versioned PGE/non-PGE containers and automates integration into the cluster  |
 
-# Documentation
+# Setup
 - [[Installation]]
 - [[Cluster Setup]]
 - [[Hello World]]
@@ -27,3 +27,11 @@ This section provides documentation on the core HySDS system.
 - [[Puppet Automation]]
 - [[FAQs]]
 - [[How Tos]]
+
+# HySDS Core
+- [[Resource Management]] (Mozart)
+- [[Dataset Search]] (Tosca)
+- [[Metrics]]
+- [[System Light-Weight Jobs]] (Factotum)
+- [[Workers]] (Verdi)
+- [[Workflows]]
