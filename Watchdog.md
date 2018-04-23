@@ -6,13 +6,15 @@ HySDS core functionalities include monitoring and alerting services. For exampol
 ## Queue Monitoring
 It monitors if any queue is inactive or a job is hanging there for long time.
 
-*Source code*: check_queue_periodicity.py
+### Source code
+check_queue_periodicity.py
 
-*Command*: python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time  -s <slack_account> 
+### Command
+python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time  -s <slack_account> 
 
-*How it works*:
-* User passes rabbit_mq account information through command line
-* Using rabbit_mq api call, get all the queue names and filter out all the unwanted queues such as any queue starts with ‘celery’ or any queue for which there is no message waiting in the queue
+### How it works
+* User passes Rabbit MQ account information through command line
+* Using Rabbit MQ API call, get all the queue informations and filter out all the unwanted queues such as any queue starts with ‘celery’ or any queue for which there is no message waiting in the queue
 * For the queues selected, get the following information:
 ** How many jobs are waiting in the queue (‘message_ready’)
 ** How many jobs that are presently running (‘unack’)
@@ -23,11 +25,13 @@ It monitors if any queue is inactive or a job is hanging there for long time.
 ## Job Mionitoring
 It monitors if a particular job type does not have any successful job completion within a ceratin period of time
 
-*Source Code*: check_job_periodicity_combined.py
+### Source Code 
+check_job_periodicity_combined.py
 
-*Command*: python check_job_periodicity_combined.py <job_type> <periodicity> -s <slack_account> 
+### Command 
+python check_job_periodicity_combined.py <job_type> <periodicity> -s <slack_account> 
 
-*Jobs presently monitoring*:
+### Jobs presently monitoring
 * job-sling
 * job-s1_orbit_crawler
 * job-s1_calibration_crawler
