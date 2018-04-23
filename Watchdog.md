@@ -10,7 +10,7 @@ It monitors if any queue is inactive or a job is hanging there for long time.
 check_queue_periodicity.py
 
 ### Command
-python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time  -s <slack_account> 
+python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time  -s <slack channel> -e <email address>
 
 ### How it works
 * User passes Rabbit MQ account information through command line
@@ -19,7 +19,7 @@ python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time 
 * * How many jobs are waiting in the queue (‘message_ready’)
 * * How many jobs that are presently running (‘unack’)
 * If jobs_waiting>0 and jobs_running=0, send an alert for “possibly queue inactive”
-* If jobs_running>0, query Elasticsearch  to find out the information about last job started. If job started longer than periodicity time (passed by user through command line, presently set for 4 hours), send an alert about ‘possible job hung’
+* If jobs_running>0, query Elasticsearch  to find out the information about last job started. If job started longer than periodicity time (passed by user through command line, presently set for 4 hours), send an alert about ‘possible job stacked’
 
 
 ## Job Mionitoring
@@ -29,7 +29,8 @@ It monitors if a particular job type does not have any successful job completion
 check_job_periodicity_combined.py
 
 ### Command 
-python check_job_periodicity_combined.py <job_type> <periodicity> -s <slack_account> 
+python check_job_periodicity_combined.py <job_type> <periodicity> -s <slack channel> -e <email address>
+
 
 ### Jobs presently monitoring
 * job-sling
