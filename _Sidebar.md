@@ -9,3 +9,9 @@
   - [[Puppet Automation]]
   - [[FAQs]]
   - [[How Tos]]
+  - [[Resource Management]] (Mozart)
+  - [[Dataset Search]] (Tosca)
+  - [[Metrics]]
+  - [[System Light-Weight Jobs]] (Factotum)
+  - [[Workers]] (Verdi)
+  - [[Workflows]]
