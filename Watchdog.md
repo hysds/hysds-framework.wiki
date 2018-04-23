@@ -10,7 +10,7 @@ It monitors if any queue is inactive or a job is hanging there for long time.
 check_queue_periodicity.py
 
 ### Command
-python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time  -s <slack channel> -e <email address>
+python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time  -s <slack_channel> -e <email_address>
 
 ### How it works
 * User passes Rabbit MQ account information through command line
@@ -29,7 +29,7 @@ It monitors if a particular job type does not have any successful job completion
 check_job_periodicity_combined.py
 
 ### Command 
-python check_job_periodicity_combined.py <job_type> <periodicity> -s <slack channel> -e <email address>
+python check_job_periodicity_combined.py <job_type> <periodicity> -s <slack_channel> -e <email_address>
 
 
 ### Jobs presently monitoring
