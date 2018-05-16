@@ -13,7 +13,7 @@ The job specification is a JSON field and requires several metadata fields in or
 | `imported_worker_files` | optional | object | mapping of host file/directory into container |
 | `dependency_images` | optional | array | list of dependency image objects |
 | `recommended-queues` | optional | array | list of recommended queues |
-| `disk_usage` | optional | string | minimum free disk usage required to run job, e.g. "100GB" |
+| `disk_usage` | optional | string | minimum free disk usage required to run job specified as "\\d+(GB\|MB\|KB)", e.g. "100GB", "20MB", "10KB" |
 
 
 
