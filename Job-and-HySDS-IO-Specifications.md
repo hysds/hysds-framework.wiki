@@ -45,8 +45,9 @@ The job specification is a JSON field and requires several metadata fields in or
   ],
   "soft_time_limit": int,
   "time_limit": int,
-  "pre": [ "string" ],
   "disable_pre_builtins": true | false,
+  "pre": [ "string" ],
+  "disable_post_builtins": true | false,
   "post": [ "string" ],
   "params": [
     { 
