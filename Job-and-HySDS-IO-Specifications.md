@@ -101,3 +101,22 @@ The job specification is a JSON field and requires several metadata fields in or
   ]
 }
 ```
+
+## HySDS IO Specification (hysds-io.json.*)
+The `hysds-io` file is designed to create a wiring to the above specified ports (in `job-spec`). It specifies the from-where as opposed to the to-where, which is specified by the job-spec. It has several fields defined in its JSON syntax.
+
+### JSON Parameters
+| key | constraint | type | description |
+| --- | ---------- | ---- | ----------- |
+| `submission_type` | optional | string | specifies if the job should be submitted once per product in query or once per job submission; "iteration" for a submission of the job for each result in the query or "individual" for a single submission; defaults to "iteration" |
+| `params` | required | array | list of parameter objects required to run this job |
+
+### Syntax
+```
+
+```
+
+### Example
+```
+
+```
