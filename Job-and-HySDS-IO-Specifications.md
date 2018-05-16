@@ -16,7 +16,8 @@ The job specification is a JSON field and requires several metadata fields in or
 | `disk_usage` | optional | string | minimum free disk usage required to run job specified as "\\d+(GB\|MB\|KB)", e.g. "100GB", "20MB", "10KB" |
 | `soft_time_limit` | optional | integer | soft execution time limit in seconds; worker will send a catchable exception to task to allow for cleanup before being killed |
 | `time_limit` | optional | integer | hard execution time limit in seconds; worker will send an uncatchable exception to the task and will force terminate it |
-| `pre` | optional | array | list of strings specifying pre-processor functions to run; behaviour depends on `disable_pre_builtins` |
+| `pre` | optional | array | list of strings specifying pre-processor functions to run; behavior depends on `disable_pre_builtins` |
 | `disable_pre_builtins` | optional | boolean | if set to true, default builtin pre-processors (currently [`hysds.utils.localize_urls`]) are disabled and would need to be specified in `pre` to run; if not specified or set to false, list of pre-processors specified by `pre` is appended after the default builtins |
-
+| `post` | optional | array | list of strings specifying post-processor functions to run; behavior depends on `disable_post_builtins` |
+| `disable_post_builtins` | optional | boolean | if set to true, default builtin post-processors (currently [`hysds.utils.publish_datasets`]) are disabled and would need to be specified in `post` to run; if not specified or set to false, list of post-processors specified by `post` is appended after the default builtins |
 
