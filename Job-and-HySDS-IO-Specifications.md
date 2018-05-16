@@ -57,3 +57,47 @@ The job specification is a JSON field and requires several metadata fields in or
   ]
 }
 ```
+
+### Example
+```
+{
+  "command": "/home/ops/verdi/ops/hello_world/run_hello_world.sh",
+  "recommended-queues": [ "factotum-job_worker-small" ],
+  "disk_usage":"10MB",
+  "imported_worker_files": {
+    "$HOME/.netrc": ["/home/ops/.netrc"],
+    "$HOME/.aws": ["/home/ops/.aws", "ro"],
+    "$HOME/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "dependency_images": [
+    {
+      "container_image_name": "aria/isce_giant:latest",
+      "container_image_url": "s3://s3-us-west-2.amazonaws.com/my-hysds-code-bucket/aria-isce_giant-latest.tar.gz",
+      "container_mappings": {
+        "$HOME/.netrc": ["/root/.netrc"],
+        "$HOME/.aws": ["/root/.aws", "ro"]
+      } 
+    } 
+  ],
+  "soft_time_limit": 900,
+  "time_limit": 960,
+  "disable_pre_builtins": false,
+  "pre": [ "some.python.preprocessor.function" ],
+  "disable_post_builtins": false,
+  "post": [ "hysds.utils.triage" ],
+  "params" : [
+    { 
+      "name": "localize_url",
+      "destination": "localize"
+    },
+    { 
+      "name": "file",
+      "destination": "positional"
+    },
+    {
+      "name": "prod_name",
+      "destination": "context"
+    }
+  ]
+}
+```
