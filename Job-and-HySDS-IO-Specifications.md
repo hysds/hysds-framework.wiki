@@ -14,8 +14,7 @@ The job specification is a JSON field and requires several metadata fields in or
 | `dependency_images` | optional | array | list of dependency image objects |
 | `recommended-queues` | optional | array | list of recommended queues |
 | `disk_usage` | optional | string | minimum free disk usage required to run job specified as "\\d+(GB\|MB\|KB)", e.g. "100GB", "20MB", "10KB" |
-| `soft_time_limit` | optional | integer | soft execution time limit in seconds; worker will send a catchable exception to 
- task to allow for cleanup before being killed |
+| `soft_time_limit` | optional | integer | soft execution time limit in seconds; worker will send a catchable exception to task to allow for cleanup before being killed |
 | `time_limit` | optional | integer | hard execution time limit in seconds; worker will send an uncatchable exception to the task and will force terminate it |
 
 
