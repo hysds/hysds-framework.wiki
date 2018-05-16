@@ -6,9 +6,10 @@ The `job-spec` contains the job specific information and points to the container
 The job specification is a JSON field and requires several metadata fields in order for the job to be used in the HySDS system.
 
 ### Job Metadata
-| key | required? | type | value | example |
+| key | constraint | type | value | example |
 | --- | --------- | ---- | ----- | ------- |
-| `command` | true | string | executable path inside container | _/home/ops/verdi/ops/hello_world/run_hello_world.sh_ |
-| `params` | true | array | list of parameter objects required to run this job | |
+| `command` | required | string | executable path inside container | _/home/ops/verdi/ops/hello_world/run_hello_world.sh_ |
+| `params` | required | array | list of parameter objects required to run this job | |
+| `imported_worker_files` | optional | object | mapping of host file/directory into container | |
 
 
