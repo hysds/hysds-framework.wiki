@@ -110,6 +110,8 @@ The `hysds-io` file is designed to create a wiring to the above specified ports 
 | --- | ---------- | ---- | ----------- |
 | `submission_type` | optional | string | specifies if the job should be submitted once per product in query or once per job submission; "iteration" for a submission of the job for each result in the query or "individual" for a single submission; defaults to "iteration" |
 | `params` | required | array | list of parameter objects required to run this job |
+| `action-type` | optional | string | action type to expose job as; "on-demand", "trigger", or "both"; defaults to "both" |
+
 
 ### Syntax
 ```
