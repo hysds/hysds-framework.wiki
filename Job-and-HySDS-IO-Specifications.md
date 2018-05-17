@@ -9,9 +9,9 @@ The job specification is a JSON field and requires several metadata fields in or
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `command` | required | string | executable path inside container |
-| `params` | required | array | list of parameter objects required to run this job (see below) |
-| `imported_worker_files` | optional | object | mapping of host file/directory into container (see below) |
-| `dependency_images` | optional | array | list of dependency image objects (see below) |
+| `params` | required | array | list of parameter objects required to run this job (see "`params` Object" below) |
+| `imported_worker_files` | optional | object | mapping of host file/directory into container (see "`imported_worker_files` Object" below) |
+| `dependency_images` | optional | array | list of dependency image objects (see "`dependency_images` Object" below) |
 | `recommended-queues` | optional | array | list of recommended queues |
 | `disk_usage` | optional | string | minimum free disk usage required to run job specified as "\\d+(GB\|MB\|KB)", e.g. "100GB", "20MB", "10KB" |
 | `soft_time_limit` | optional | int | soft execution time limit in seconds; worker will send a catchable exception to task to allow for cleanup before being killed |
@@ -20,6 +20,26 @@ The job specification is a JSON field and requires several metadata fields in or
 | `disable_pre_builtins` | optional | boolean | if set to true, default builtin pre-processors (currently [`hysds.utils.localize_urls`]) are disabled and would need to be specified in `pre` to run; if not specified or set to false, list of pre-processors specified by `pre` is appended after the default builtins |
 | `post` | optional | array | list of strings specifying post-processor functions to run; behavior depends on `disable_post_builtins` |
 | `disable_post_builtins` | optional | boolean | if set to true, default builtin post-processors (currently [`hysds.utils.publish_datasets`]) are disabled and would need to be specified in `post` to run; if not specified or set to false, list of post-processors specified by `post` is appended after the default builtins |
+
+#### `params` Object
+| key | constraint | type | description |
+| --- | ---------- | ---- | ----------- |
+| `name` | required | string | parameter name |
+| `destination` | required | string | "positional" - for command line arguments, "localize" - for automatically downloading files/directories, "context" - to add information to _context.json |
+
+#### `imported_worker_files` Object
+| key | key type | value | value type |
+| --- | -------- | ----- | ---------- |
+| path to file or directory on host | string | path to file or directory in container | string |
+| path to file or directory on host | string | one item list of path to file or directory in container | array |
+| path to file or directory on host | string | two item list of path to file or directory in container and mount mode: "ro" for read-only and "rw" for read-write (default is "ro") | array |
+
+#### `dependency_images` Object
+| key | constraint | type | description |
+| --- | ---------- | ---- | ----------- |
+| `container_image_name` | required | string | docker image name and tag, e.g. docker.io/centos:7 |
+| `container_image_url` | optional | string | url to docker image location or null; if null or unspecified, image will be pulled from dockerhub e.g. "docker pull docker.io/centos:7" |
+| `container_mappings` | optional | object | same as `imported_worker_files` object |
 
 ### Syntax
 ```
@@ -35,7 +55,7 @@ The job specification is a JSON field and requires several metadata fields in or
   "dependency_images": [
     {
       "container_image_name": "string",
-      "container_image_url": "string",
+      "container_image_url": "string" | null,
       "container_mappings": {
         "string": "string",
         "string": [ "string" ],
