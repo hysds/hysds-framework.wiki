@@ -151,7 +151,7 @@ Individual jobs simply submit one job, no matter how many products are faceted. 
 | `placeholder` | optional | string | value to use as a hint when displaying the form input |
 | `enumerables` | required if `type` is `enum` | array | list of string values to enumerate via a dropdown list in the form input |
 | `lambda` | optional | string | a lambda function to process the value during submission |
-| `version_regex` | required if `type` is `container_version`, `jobspec_version` or `hysdsio_version` | string | regex to use to filter on job type |
+| `version_regex` | required if `type` is `container_version`, `jobspec_version` or `hysdsio_version` | string | regex to use to filter on front component of respective container, `job-spec` or `hysds-io` ID; e.g. if `type`=`jobspec_version`, `version_regex`=`job-time-series` and list of all `job-specs` IDs in the system is ["job-time-series:release-20171103", "job-hello_world:release-20171103", job-time-series:master"], the list will be filtered down to those whose ID matched the regex `job-time-series` in the front component (string before the first ":"); in this example the resulting filtered set of release tags/branches will be listed as ["release-20171103", "master"] in a dropdown box; similar to `type`=`enum` and `enumerable` set to all release tags for a certain job type |
 
 #### `from` Specification
 | value | descripton |
