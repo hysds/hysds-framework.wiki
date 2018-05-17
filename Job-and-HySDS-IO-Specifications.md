@@ -9,9 +9,9 @@ The job specification is a JSON field and requires several metadata fields in or
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `command` | required | string | executable path inside container |
-| `params` | required | array | list of parameter objects required to run this job (see "`params` Object" below) |
+| `params` | required | array | list of param objects required to run this job (see "`param` Object" below) |
 | `imported_worker_files` | optional | object | mapping of host file/directory into container (see "`imported_worker_files` Object" below) |
-| `dependency_images` | optional | array | list of dependency image objects (see "`dependency_images` Object" below) |
+| `dependency_images` | optional | array | list of dependency image objects (see "`dependency_image` Object" below) |
 | `recommended-queues` | optional | array | list of recommended queues |
 | `disk_usage` | optional | string | minimum free disk usage required to run job specified as "\\d+(GB\|MB\|KB)", e.g. "100GB", "20MB", "10KB" |
 | `soft_time_limit` | optional | int | soft execution time limit in seconds; worker will send a catchable exception to task to allow for cleanup before being killed |
@@ -21,20 +21,20 @@ The job specification is a JSON field and requires several metadata fields in or
 | `post` | optional | array | list of strings specifying post-processor functions to run; behavior depends on `disable_post_builtins` |
 | `disable_post_builtins` | optional | boolean | if set to true, default builtin post-processors (currently [`hysds.utils.publish_datasets`]) are disabled and would need to be specified in `post` to run; if not specified or set to false, list of post-processors specified by `post` is appended after the default builtins |
 
-#### `params` Object
+#### `param` Object
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `name` | required | string | parameter name |
-| `destination` | required | string | "positional" - for command line arguments, "localize" - for automatically downloading files/directories, "context" - to add information to _context.json |
+| `destination` | required | string | `positional` - for command line arguments, `localize` - for automatically downloading files/directories, `context` - to add information to _context.json |
 
 #### `imported_worker_files` Object
 | key | key type | value | value type |
 | --- | -------- | ----- | ---------- |
 | path to file or directory on host | string | path to file or directory in container | string |
 | path to file or directory on host | string | one item list of path to file or directory in container | array |
-| path to file or directory on host | string | two item list of path to file or directory in container and mount mode: "ro" for read-only and "rw" for read-write (default is "ro") | array |
+| path to file or directory on host | string | two item list of path to file or directory in container and mount mode: `ro` for read-only and `rw` for read-write (default is `ro`) | array |
 
-#### `dependency_images` Object
+#### `dependency_image` Object
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `container_image_name` | required | string | docker image name and tag, e.g. docker.io/centos:7 |
@@ -129,12 +129,12 @@ The `hysds-io` file is designed to create a wiring to the specified `params` def
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `label` | optional | string | label to be used when this job type is displayed in web interfaces (`tosca` and `figaro`); otherwise it will show an automatically generated label based on the string after the "hysds.io.json." of the `hysds-io` file |
-| `submission_type` | optional | string | specifies if the job should be submitted once per product in query or once per job submission; "iteration" for a submission of the job for each result in the query or "individual" for a single submission; defaults to "iteration" |
-| `action-type` | optional | string | action type to expose job as; "on-demand", "trigger", or "both"; defaults to "both" |
-| `allowed_accounts` | optional | array | list of strings specifying account user IDs allowed to run this job type from the web interfaces (`tosca` and `figaro`); if not defined, ops account is the only account that can access this job type; if "_all" is specified in the list, then all users will be able to access this job type |
-| `params` | required | array | list of matching parameter objects from `job-spec` required to run this job (see "`params` Object" below); |
+| `submission_type` | optional | string | specifies if the job should be submitted once per product in query or once per job submission; `iteration` for a submission of the job for each result in the query or `individual` for a single submission; defaults to `iteration` |
+| `action-type` | optional | string | action type to expose job as; `on-demand`, `trigger`, or `both`; defaults to `both` |
+| `allowed_accounts` | optional | array | list of strings specifying account user IDs allowed to run this job type from the web interfaces (`tosca` and `figaro`); if not defined, ops account is the only account that can access this job type; if `_all` is specified in the list, then all users will be able to access this job type |
+| `params` | required | array | list of matching param objects from `job-spec` required to run this job (see "`param` Object" below); |
 
-#### A Note on `submission_type` "iteration" and "individual"
+#### A Note on `submission_type` `iteration` and `individual`
 Iteration jobs submit one job for each of the faceted results in the selected set (`tosca` or `figaro`). This means that each parameter using "dataset_jpath:" (see below) submits a unique job where the value of that parameter corresponds to an individual product from the faceted set.
 
 Individual jobs simply submit one job, no matter how many products are faceted.  If "dataset_jpath:" is specified, the corresponding values are aggregated into a list, and that becomes the value for the parameter below.
@@ -143,7 +143,22 @@ Individual jobs simply submit one job, no matter how many products are faceted. 
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `name` | required | string | parameter name; should match corresponding parameter name in `job-spec` |
-| `from` | required | string | "value" for hard-coded parameter value |
+| `from` | required | string | `value` for hard-coded parameter value, `submitter` for user submitted value, `dataset_jpath:<jpath\>` to extract value from ElasticSearch result using a JPath-like notation (see "`from` Specification" below) |
+| `value` | required if `from` is set to `value` | string | hard-coded parameter value |
+| `type` | optional | string | possible values: `text`, `number`, `datetime`, `date`, `boolean`, `enum`, `email`, `textarea`, `region`, `container_version`, `jobspec_version`, `hysdsio_version` (see "Valid Param Types" below) |
+| `default` | optional | string | default value to use (must be string even if it's a number) |
+| `optional` | optional | boolean | parameter is optional and can be left blank |
+| `placeholder` | optional | string | value to use as a hint when displaying the form input |
+| `enumerables` | required if `type` is `enum` | array | list of string values to enumerate via a dropdown list in the form input |
+| `lambda` | optional | string | a lambda function to process the value during submission |
+| `version_regex` | required if `type` is `container_version`, `jobspec_version` or `hysdsio_version` | string | regex to use to filter on job type |
+
+#### `from` Specification
+| value | descripton |
+| ----- | ---------- |
+| `value` | hard-coded parameter value found in `value` field in hysds-io.json |
+| `submitter` | comes from operator or submitter of job; usually displayed as input boxes on the web UI forms for `tosca` and `figaro` |
+| `dataset_jpath:<jpath>` | comes from an ElasticSearch result, e.g. in `tosca`, the iterated dataset's metadata supplies this field; metadata is mined from the metadata found at the "." separated path to a given metadata field. i.e. metadata.field1 pulls from the metadata field's field1 value; the top level of the jpath is the top of the ES entry. i.e. dataset_jpath:_id is a valid dataset jpath to pull out ES's ID |
 
 ### Syntax
 ```
@@ -160,7 +175,8 @@ Individual jobs simply submit one job, no matter how many products are faceted. 
       "placeholder": "string",
       "enumerables": [ "string" ],
       "lambda": "string",
-      "value": "string"
+      "value": "string",
+      "version_regex": "string"
     }
   ]
 }
