@@ -105,7 +105,7 @@ The job specification is a JSON field and requires several metadata fields in or
   "pre": [ "some.python.preprocessor.function" ],
   "disable_post_builtins": false,
   "post": [ "hysds.utils.triage" ],
-  "params" : [
+  "params": [
     {
       "name": "localize_url",
       "destination": "localize"
@@ -176,6 +176,13 @@ Individual jobs simply submit one job, no matter how many products are faceted. 
 | `jobspec_version` | a version of an existing `job-spec` registered in the Mozart API; must define "version_regex" field |
 | `hysdsio_version` | a version of an existing `hysds-io` registered in the Mozart API; must define "version_regex" field |
 
+#### A note on type conversion and default values
+Due to a limitation in ElasticSearch mappings, hysds-io "default_values" should be represented as JSON strings.  This parallels the input from the user which will come through as a string. Internally the system will convert the value into its "type" within python.  This happens just before the call to a "lambda" function and thus the user can expect proper types inside the lambda function.
+
+Certain types default to python strings. these types include: "container_version", "hysdsio_version", "jobspec_version", "date", "datetime", "text", "string", "textbox", "enum", and "email".
+
+All numbers are converted into floats due to the nature of JSON which does not distinguish between integer and float values.  If a python integer is needed by the job, supply a lambda like so "lambda x: int(x)".
+
 ### Syntax
 ```
 {
@@ -200,5 +207,24 @@ Individual jobs simply submit one job, no matter how many products are faceted. 
 
 ### Example
 ```
-
+{
+  "label": "Hello World",
+  "submission_type": "iteration",
+  "allowed_accounts": [ "ops" ],
+  "params": [
+    {
+      "name": "localize_url",
+      "from": "dataset_jpath:_source",
+      "lambda": "lambda ds: \"%s/%s\" % ((filter(lambda x: x.startswith('s3://'), ds['urls']) or ds['urls'])[0], ds['metadata']['data_product_name'])"
+    },
+    {
+      "name": "file",
+      "from": "dataset_jpath:_source.metadata.data_product_name"
+    },
+    {
+      "name": "prod_name",
+      "from": "dataset_jpath:_source.metadata.prod_name"
+    }
+  ]
+}
 ```
