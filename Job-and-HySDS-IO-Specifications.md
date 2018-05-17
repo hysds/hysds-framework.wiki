@@ -123,19 +123,47 @@ The job specification is a JSON field and requires several metadata fields in or
 ```
 
 ## HySDS IO Specification (hysds-io.json.*)
-The `hysds-io` file is designed to create a wiring to the above specified ports (in `job-spec`). It specifies the from-where as opposed to the to-where, which is specified by the job-spec. It has several fields defined in its JSON syntax.
+The `hysds-io` file is designed to create a wiring to the specified `params` defined in the `job-spec`. It specifies the from-where as opposed to the to-where, which is specified by the job-spec. It has several fields defined in its JSON syntax.
 
 ### JSON Parameters
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
+| `label` | optional | string | label to be used when this job type is displayed in web interfaces (`tosca` and `figaro`); otherwise it will show an automatically generated label based on the string after the "hysds.io.json." of the `hysds-io` file |
 | `submission_type` | optional | string | specifies if the job should be submitted once per product in query or once per job submission; "iteration" for a submission of the job for each result in the query or "individual" for a single submission; defaults to "iteration" |
-| `params` | required | array | list of parameter objects required to run this job |
 | `action-type` | optional | string | action type to expose job as; "on-demand", "trigger", or "both"; defaults to "both" |
+| `allowed_accounts` | optional | array | list of strings specifying account user IDs allowed to run this job type from the web interfaces (`tosca` and `figaro`); if not defined, ops account is the only account that can access this job type; if "_all" is specified in the list, then all users will be able to access this job type |
+| `params` | required | array | list of matching parameter objects from `job-spec` required to run this job (see "`params` Object" below); |
 
+#### A Note on `submission_type` "iteration" and "individual"
+Iteration jobs submit one job for each of the faceted results in the selected set (`tosca` or `figaro`). This means that each parameter using "dataset_jpath:" (see below) submits a unique job where the value of that parameter corresponds to an individual product from the faceted set.
+
+Individual jobs simply submit one job, no matter how many products are faceted.  If "dataset_jpath:" is specified, the corresponding values are aggregated into a list, and that becomes the value for the parameter below.
+
+#### `params` Object
+| key | constraint | type | description |
+| --- | ---------- | ---- | ----------- |
+| `name` | required | string | parameter name; should match corresponding parameter name in `job-spec` |
+| `from` | required | string | "value" for hard-coded parameter value |
 
 ### Syntax
 ```
-
+{
+  "label": "string",
+  "submission_type": "individual" | "iteration",
+  "allowed_accounts": [ "string" ],
+  "params": [
+    {
+      "name": "string",
+      "from": "value" | "submitter" | "dataset_jpath:<path>",
+      "type": "string",
+      "default": "string",
+      "placeholder": "string",
+      "enumerables": [ "string" ],
+      "lambda": "string",
+      "value": "string"
+    }
+  ]
+}
 ```
 
 ### Example
