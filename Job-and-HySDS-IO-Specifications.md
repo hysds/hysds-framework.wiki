@@ -143,7 +143,7 @@ Individual jobs simply submit one job, no matter how many products are faceted. 
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `name` | required | string | parameter name; should match corresponding parameter name in `job-spec` |
-| `from` | required | string | `value` for hard-coded parameter value, `submitter` for user submitted value, `dataset_jpath:<jpath\>` to extract value from ElasticSearch result using a JPath-like notation (see "`from` Specification" below) |
+| `from` | required | string | `value` for hard-coded parameter value, `submitter` for user submitted value, `dataset_jpath:<jpath>` to extract value from ElasticSearch result using a JPath-like notation (see "`from` Specification" below) |
 | `value` | required if `from` is set to `value` | string | hard-coded parameter value |
 | `type` | optional | string | possible values: `text`, `number`, `datetime`, `date`, `boolean`, `enum`, `email`, `textarea`, `region`, `container_version`, `jobspec_version`, `hysdsio_version` (see "Valid Param Types" below) |
 | `default` | optional | string | default value to use (must be string even if it's a number) |
