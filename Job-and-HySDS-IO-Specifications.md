@@ -134,7 +134,7 @@ The `hysds-io` file is designed to create a wiring to the specified `params` def
 | `allowed_accounts` | optional | array | list of strings specifying account user IDs allowed to run this job type from the web interfaces (`tosca` and `figaro`); if not defined, ops account is the only account that can access this job type; if `_all` is specified in the list, then all users will be able to access this job type |
 | `params` | required | array | list of matching param objects from `job-spec` required to run this job (see "`param` Object" below); |
 
-#### A Note on `submission_type` `iteration` and `individual`
+#### A Note on `submission_type`: `iteration` and `individual`
 Iteration jobs submit one job for each of the faceted results in the selected set (`tosca` or `figaro`). This means that each parameter using "dataset_jpath:" (see below) submits a unique job where the value of that parameter corresponds to an individual product from the faceted set.
 
 Individual jobs simply submit one job, no matter how many products are faceted.  If "dataset_jpath:" is specified, the corresponding values are aggregated into a list, and that becomes the value for the parameter below.
@@ -159,6 +159,22 @@ Individual jobs simply submit one job, no matter how many products are faceted. 
 | `value` | hard-coded parameter value found in `value` field in hysds-io.json |
 | `submitter` | comes from operator or submitter of job; usually displayed as input boxes on the web UI forms for `tosca` and `figaro` |
 | `dataset_jpath:<jpath>` | comes from an ElasticSearch result, e.g. in `tosca`, the iterated dataset's metadata supplies this field; metadata is mined from the metadata found at the "." separated path to a given metadata field. i.e. metadata.field1 pulls from the metadata field's field1 value; the top level of the jpath is the top of the ES entry. i.e. dataset_jpath:_id is a valid dataset jpath to pull out ES's ID |
+
+#### Valid Param Types
+| value | descripton |
+| ----- | ---------- |
+| `text` | a text string, will be kept as text |
+| `number` | a real number |
+| `date` | a date in ISO8601 format: `YYYY-MM-DD`; will be treated as a "text" field for passing into the container |
+| `datetime` | a date with time in ISO8601 format: `YYYY-MM-DDTHH:mm:SS.SSS`; will be treated as a "text" field |
+| `boolean` | true or false in a drop down |
+| `enum` | one of a set of options in a drop down; must specify `enumerables` field to specify the list of possible options; these will be "text" types in the enumerables set |
+| `email` | an e-mail address, will be treated as "text" |
+| `textarea` | same as text, but displayed larger with the textarea HTML tag |
+| `region` | auto-populated from the facet view leaflet tool |
+| `container_version` | a version of an existing container registered in the Mozart API; must define "version_regex" field |
+| `jobspec_version` | a version of an existing `job-spec` registered in the Mozart API; must define "version_regex" field |
+| `hysdsio_version` | a version of an existing `hysds-io` registered in the Mozart API; must define "version_regex" field |
 
 ### Syntax
 ```
