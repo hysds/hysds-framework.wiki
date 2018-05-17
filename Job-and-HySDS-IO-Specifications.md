@@ -9,9 +9,9 @@ The job specification is a JSON field and requires several metadata fields in or
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `command` | required | string | executable path inside container |
-| `params` | required | array | list of parameter objects required to run this job |
-| `imported_worker_files` | optional | object | mapping of host file/directory into container |
-| `dependency_images` | optional | array | list of dependency image objects |
+| `params` | required | array | list of parameter objects required to run this job (see below) |
+| `imported_worker_files` | optional | object | mapping of host file/directory into container (see below) |
+| `dependency_images` | optional | array | list of dependency image objects (see below) |
 | `recommended-queues` | optional | array | list of recommended queues |
 | `disk_usage` | optional | string | minimum free disk usage required to run job specified as "\\d+(GB\|MB\|KB)", e.g. "100GB", "20MB", "10KB" |
 | `soft_time_limit` | optional | int | soft execution time limit in seconds; worker will send a catchable exception to task to allow for cleanup before being killed |
@@ -33,7 +33,7 @@ The job specification is a JSON field and requires several metadata fields in or
     "string": [ "string", "ro" | "rw" ]
   },
   "dependency_images": [
-    { 
+    {
       "container_image_name": "string",
       "container_image_url": "string",
       "container_mappings": {
@@ -50,7 +50,7 @@ The job specification is a JSON field and requires several metadata fields in or
   "disable_post_builtins": true | false,
   "post": [ "string" ],
   "params": [
-    { 
+    {
       "name": "string",
       "destination": "positional" | "localize" | "context"
     }
@@ -76,8 +76,8 @@ The job specification is a JSON field and requires several metadata fields in or
       "container_mappings": {
         "$HOME/.netrc": ["/root/.netrc"],
         "$HOME/.aws": ["/root/.aws", "ro"]
-      } 
-    } 
+      }
+    }
   ],
   "soft_time_limit": 900,
   "time_limit": 960,
@@ -86,11 +86,11 @@ The job specification is a JSON field and requires several metadata fields in or
   "disable_post_builtins": false,
   "post": [ "hysds.utils.triage" ],
   "params" : [
-    { 
+    {
       "name": "localize_url",
       "destination": "localize"
     },
-    { 
+    {
       "name": "file",
       "destination": "positional"
     },
