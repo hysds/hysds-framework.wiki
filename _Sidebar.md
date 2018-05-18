@@ -7,8 +7,6 @@
   - [[Hello Dataset]]
   - [Datasets Reference](Datasets)
   - [[Puppet Automation]]
-  - [[FAQs]]
-  - [[How Tos]]
   - [[Resource Management]] (Mozart)
   - [[Dataset Search]] (Tosca)
   - [[Metrics]]
@@ -16,3 +14,5 @@
   - [[Workers]] (Verdi)
   - [[Job and HySDS IO Specifications]]
   - [[Workflows]]
+  - [[FAQs]]
+  - [[How Tos]]
