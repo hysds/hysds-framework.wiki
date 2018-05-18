@@ -69,7 +69,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
      "params": []
    }
    ```
-   and save.
+   and save. For more information on the `job-spec` format, check out [Job and HySDS IO Specifications](https://github.com/hysds/hysds-framework/wiki/Job-and-HySDS-IO-Specifications).
 8. Create a `hysds-io` file for your job type by opening up a new file `hysds-io.json.<job_type_name>`
    ```
    vi hysds-io.json.hello_world
@@ -81,7 +81,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
      "params": []
    }
    ```
-   and save.
+   and save. For more information on the `hysds-io` format, check out [Job and HySDS IO Specifications](https://github.com/hysds/hysds-framework/wiki/Job-and-HySDS-IO-Specifications).
 9. Change directory back up to the root of your job type directory
    ```
    cd ..
