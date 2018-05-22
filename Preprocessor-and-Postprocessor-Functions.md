@@ -254,3 +254,31 @@ Because the default builtin post-processor functions aren't disabled, the effect
   ]
 }
 ```
+
+### triage
+HySDS provides an additional builtin post-processor function for providing triage of failed jobs: `hysds.utils.triage`. It is not enabled by default and must be explicitly set:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "post": [ "hysds.utils.triage" ],
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+The above `job-spec` results in 2 post-processing functions being called after the docker command for the job executes: `hysds.utils.publish_datasets` and `hysds.utils.triage`. In both cases, the functions perform the proper checks up-front before continuing on with their functionality. For example, `hysds.utils.publish_datasets` checks the exit code of the docker command by inspecting the job dict and only proceeds with searching for HySDS datasets if the exit code was `0`. For `hysds.utils.triage`, the function checks that the exit code was not a `0` and continues with the creation and publishing of the triage dataset if so. If the job was triaged, there will be a `_triaged.json` file left in the job's work directory which contains the JSON result returned by the GRQ ingest REST call.
