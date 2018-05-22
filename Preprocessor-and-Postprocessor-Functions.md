@@ -130,3 +130,127 @@ Because the default builtin pre-processor functions aren't disabled, the effect 
 ```
 
 ## Post-processor Functions
+By default, `job-specs` have an implicit post-processor function defined, `hysds.utils.publish_datasets`. Thus the following `job-spec`:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+implicitly provides the "post" parameter as follows:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "post": [ "hysds.utils.publish_datasets" ],
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+To disable this builtin feature, specify the "disable_post_builtins" parameter as follows:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "disable_post_builtins": true,
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+In this case, even though the docker command may create a HySDS dataset in the job's working directory, the `hysds.utils.publish_urls` post-processor will not run. To specify additional post-processor functions, define them using the "post" parameter like so:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "post": [ "my.custom.postprocessor_function" ],
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+Because the default builtin post-processor functions aren't disabled, the effect of the above `job-spec` is this:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "disable_pre_builtins": true,
+  "post": [ "hysds.utils.publish_datasets", "my.custom.preprocessor_function" ],
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
