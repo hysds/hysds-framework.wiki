@@ -1,3 +1,132 @@
-# Pre-processor Functions
+HySDS provides a plugin facility to hook in arbitrary function calls before (`pre-processor` functions) and after (`post-processor` functions) the execution of a docker command in a job. HySDS provides a builtin pre-processor function that runs by default for each job (`hysds.utils.localize_urls`) to localize any inputs specified in the job payload. It also provides a builtin post-processor function that runs by default as well (`hysds.utils.publish_datasets`) to search the work directory for any HySDS datasets to publish.
 
-# Post-processor Functions
+## Function Definition
+Pre-processor and post-processor functions are required to take 2 arguments: the job dict and context dict. These functions can do what they need using information stored in the job and context dicts. The function must return a boolean result, either `True` or `False`. In the case of pre-processor functions, the docker command for the job is only executed if all pre-processor functions return a `True`. In the case of post-processor functions, any that return a `False` will be logged but the job will not be considered a failure. In both cases, if the function raises an exception, then the job is a failure.
+
+## Pre-processor Functions
+By default, `job-specs` have an implicit pre-processor function defined, `hysds.utils.localize_urls`. Thus the following `job-spec`:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+implicitly provides the "pre" parameter as follows:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "pre": [ "hysds.utils.localize_urls" ],
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+To disable this builtin feature, specify the "disable_pre_builtins" parameter as follows:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "disable_pre_builtins": true,
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+In this case, even though there exists a parameter "uri" with destination "localize", the `hysds.utils.localize_urls` pre-processor will not run. To specify additional pre-processor functions, define them using the "pre" parameter like so:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "pre": [ "my.custom.preprocessor_function" ],
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+Because the default builtin pre-processor functions aren't disabled, the effect of the above `job-spec` is this:
+
+```
+{
+  "command":"/home/ops/ariamh/ariaml/extractFeatures.sh",
+  "disk_usage":"1GB",
+  "imported_worker_files": {
+    "/home/ops/.netrc": "/home/ops/.netrc",
+    "/home/ops/.aws": "/home/ops/.aws",
+    "/home/ops/ariamh/conf/settings.conf": "/home/ops/ariamh/conf/settings.conf"
+  },
+  "disable_pre_builtins": true,
+  "pre": [ "hysds.utils.localize_urls", "my.custom.preprocessor_function" ],
+  "params" : [
+    {
+      "name": "uri",
+      "destination": "positional"
+    },
+    {
+      "name": "uri",
+      "destination": "localize"
+    }
+  ]
+}
+```
+
+## Post-processor Functions
