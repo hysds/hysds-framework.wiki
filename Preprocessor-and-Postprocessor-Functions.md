@@ -282,3 +282,35 @@ HySDS provides an additional builtin post-processor function for providing triag
 ```
 
 The above `job-spec` results in 2 post-processing functions being called after the docker command for the job executes: `hysds.utils.publish_datasets` and `hysds.utils.triage`. In both cases, the functions perform the proper checks up-front before continuing on with their functionality. For example, `hysds.utils.publish_datasets` checks the exit code of the docker command by inspecting the job dict and only proceeds with searching for HySDS datasets if the exit code was `0`. For `hysds.utils.triage`, the function checks that the exit code was not a `0` and continues with the creation and publishing of the triage dataset if so. If the job was triaged, there will be a `_triaged.json` file left in the job's work directory which contains the JSON result returned by the GRQ ingest REST call.
+
+#### What gets triaged?
+By default, all `_*` and `*.log` files in the root of the job work directory are triaged.
+
+#### Can we triage other files as well?
+The behavior of the triage function can be modified by updating certain fields in the `_context.json` of the job's work directory. Within the docker command that is called, the process can open up the `_context.json` and add a top-level parameter named `_triage_additional_globs` as a list of glob patterns that will be triaged in addition to the default files. For example, a python script that is called as a docker command for the job can add these files for triage:
+
+```
+with open(ctx_file) as f:
+ctx = json.load(f)
+
+ctx['_triage_additional_globs'] = [ 'S1-IFG*', 'AOI_*', 'celeryconfig.py', 'datasets.json' ]
+
+with open(ctx_file, 'w') as f:
+    json.dump(ctx, f, sort_keys=True, indent=2)
+```
+
+#### Triage is enabled in the `job-spec`. Can we disable triage at runtime?
+Yes. Similar to the addition of other files to triage, you can add a top-level parameter named `_triage_disabled` to disable triage:
+
+```
+with open(ctx_file) as f:
+ctx = json.load(f)
+
+ctx['_triage_additional_globs'] = [ 'S1-IFG*', 'AOI_*', 'celeryconfig.py', 'datasets.json' ]
+
+if some_condition:
+    ctx['_triage_disabled'] = True
+
+with open(ctx_file, 'w') as f:
+    json.dump(ctx, f, sort_keys=True, indent=2)
+```
