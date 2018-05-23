@@ -12,6 +12,8 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    ```
 1. The `sds configure` command will prompt you for your cluster parameters. A description of the parameters with examples is provided below
 
+*** PLEASE LOOK OVER THE PARAMETERS AND HAVE THE VALUES READY BEFORE HAND ***
+
    | field | description | example |
    | ----- | ----------- | ------- |
    | MOZART_PVT_IP | private IP address of `mozart` instance | 100.64.134.201 |
