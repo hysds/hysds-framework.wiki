@@ -340,4 +340,4 @@ Congratulations, you've integrated a new job type into your HySDS cluster and su
 ### Next Steps
 Now that you've integrated your first job type, continue on to **[[Hello Dataset]]** to integrate a dataset produced by this job type.
 
-* With the OPS_USER and OPS_PASSWORD, you can use the https (e.g. https:// ) protocol to gain access to the url.
+*With the OPS_USER and OPS_PASSWORD, you can use the https (e.g. https:// ) protocol to gain access to the url.
