@@ -86,7 +86,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
    ```
    cd ..
    ```
-   and you the contents should be as follows
+   and the layout of the contents should be as follows
    ```
    |-- docker
    |   |-- Dockerfile.hello_world
