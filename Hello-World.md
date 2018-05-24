@@ -209,7 +209,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-jenkins.png|alt=jenkins]]
     You should see your jenkins job named as "container-builder_\<your repo name\>_\<branch\>" (e.g. container-builder_gmanipon_hello_world_master).
 15. Verify that the jenkins job runs to completion by manually scheduling a build. The jenkins job will build the docker image, publish it to your S3 code bucket, and register the job types into you HySDS cluster. Click on the green arrow and view the console output to validate.
-16. Verify that your new job type was published to your HySDS cluster. Open up a browser and point it to your `mozart` instance's ElasticSearch head plugin (e.g. http://\<your-mozart-instance\>:9200/_plugin/head)
+16. Verify that your new job type was published to your HySDS cluster. Open up a browser and point it to your `mozart` instance's ElasticSearch head plugin (e.g. http://\<your-mozart-instance\>:9200/_plugin/head)^*
 
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-head.png|alt=head]]
     Alternatively, you can query for the the "Hello World" job-spec using curl
@@ -240,7 +240,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     cd ~/.sds/files
     ~/mozart/ops/hysds/scripts/ingest_dataset.py AOI_sacramento_valley ~/mozart/etc/datasets.json
     ```
-18. Navigate to your `grq` instance (e.g. http://\<your-grq-instance\>/search) to validate that the AOI dataset was ingested
+18. Navigate to your `grq` instance (e.g. http://\<your-grq-instance\>/search)^* to validate that the AOI dataset was ingested
 
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-ingest.png|alt=ingest]]
 
@@ -253,7 +253,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-submit_on_demand.png|alt=submit]]
 
     Click on "Process Now".
-20. You will then get another modal providing you with a link to the HySDS Resource Management interface (aka `figaro`) for the job you just submitted. Click on the link to open up `figaro`. If the link doesn't open up correctly, there may be a routing issue with the private vs. public IP address in the `tosca` configuration. Alternately, navigate to your `mozart` instance (e.g. http://\<your-mozart-instance\>/figaro) to view your job. Click on the "Queued" button to facet down to the jobs that are in a "job-queued" state
+20. You will then get another modal providing you with a link to the HySDS Resource Management interface (aka `figaro`) for the job you just submitted. Click on the link to open up `figaro`. If the link doesn't open up correctly, there may be a routing issue with the private vs. public IP address in the `tosca` configuration. Alternately, navigate to your `mozart` instance (e.g. http://\<your-mozart-instance\>/figaro)^* to view your job. Click on the "Queued" button to facet down to the jobs that are in a "job-queued" state
 
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-job_queued.png|alt=queued]]
 
@@ -312,7 +312,7 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     ```
     [172.31.6.173] out: job_worker-small:job_worker-small-00       RUNNING   pid 20200, uptime 0:00:25
     ```
-23. Navigate to your `mozart` instance (e.g. http://\<your-mozart-instance\>/figaro) to view your job again. Click on the "Started" button to facet down to the jobs that are in a "job-started" state
+23. Navigate to your `mozart` instance (e.g. http://\<your-mozart-instance\>/figaro)^* to view your job again. Click on the "Started" button to facet down to the jobs that are in a "job-started" state
 
     [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/hello_world-job_started.png|alt=started]]
 
@@ -339,3 +339,5 @@ Congratulations, you've integrated a new job type into your HySDS cluster and su
 
 ### Next Steps
 Now that you've integrated your first job type, continue on to **[[Hello Dataset]]** to integrate a dataset produced by this job type.
+
+^* With your 
