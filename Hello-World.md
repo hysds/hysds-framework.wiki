@@ -339,7 +339,7 @@ Congratulations, you've integrated a new job type into your HySDS cluster and su
 
 ### Next Steps
 Now that you've integrated your first job type, continue on to **[[Hello Dataset]]** to integrate a dataset produced by this job type.
------------------------------------------------------------------------------------
+
 
 
 
