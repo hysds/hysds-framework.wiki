@@ -155,7 +155,7 @@ In this tutorial, we continue where we left off in integrating our first job typ
     sds stop all
     sds update all
     sds ship
-    sds start
+    sds start all
     ```
 
 ### That's it!
