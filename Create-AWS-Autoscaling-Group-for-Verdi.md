@@ -6,7 +6,7 @@ For definitions of terminology used, please refer to our [terminology reference]
   - `autoscale` - https://github.com/hysds/puppet-autoscale
 
 ## Create `verdi` image using the `autoscale` AMI
-The autoscale puppet module creates a base `verdi` AMI that is provisioned with bootstrap scripts and cloud utilities to automatically configure itself to your HySDS cluster as an autoscaling `verdi` worker. In order for the instance to bootstrap itself, it need to be populated with your cluster's AWS credentials in order to pull the code/configuration bundle from S3.
+The autoscale puppet module creates a base `verdi` AMI that is provisioned with bootstrap scripts and cloud utilities to automatically configure itself to your HySDS cluster as an autoscaling `verdi` worker. In order for the instance to bootstrap itself, it needs to be populated with your cluster's AWS credentials in order to pull the code/configuration bundle from S3.
 
 1. Log into the AWS dashboard and on the EC2 page, select "AMIs" on the left panel. You should see your `autoscale` AMI listed there if the prerequisites were completed. Click on the checkbox next to it to select it and click "Launch".
 1. Select the `c5.large` instance type and click "Next: Configure Instance Details".
