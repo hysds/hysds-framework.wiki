@@ -1,14 +1,16 @@
 # Installation
+
 For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
 ## Prerequisites
-- You should already have provisioned 5 instances each designated for a particular HySDS component. The suggested `minimum` CPU and memory requirements for each instance should at least be met (tables below).
+
+You should already have provisioned HySDS component instances (mozart, grq, metrics, factotum, and ci) each designated for a particular HySDS component. The suggested `minimum` CPU and memory requirements for each instance should at least be met (tables below).
 
 Cloud vendor-specific _packer_ scripts can be used to provision the 5 instances.
 * packer for AWS instances
 * packer for GCP instances
 
-Or if they are not provisioned to you by an administrator, you can provision them yourself using our _puppet_ modules:
+Or, if they are not provisioned to you by an administrator, you can provision them yourself using our _puppet_ modules:
   1. `mozart` - https://github.com/hysds/puppet-mozart
   1. `metrics` - https://github.com/hysds/puppet-metrics
   1. `grq` - https://github.com/hysds/puppet-grq
