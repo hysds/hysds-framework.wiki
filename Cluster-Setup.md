@@ -4,7 +4,7 @@ For definitions of terminology used, please refer to our [terminology reference]
 When installation of the HySDS framework is complete on your `mozart` instance (see [[Installation]]), we must configure the rest of the cluster instances so that they can talk to each other. We do this using the `sdscli` command on the `mozart` instance. The idea is that all code and configuration is centralized on the `mozart` instance and when ready to deploy updates during the development cycle or when upgrading operations, we can push them easily from a single location.
 
 1. Configure your cluster parameters using `sdscli`:
-   The `sdscli` repo was installed on you `mozart` instance during [[Installation]]. Configure your cluster by running:
+   The `sdscli` repo was installed on your `mozart` instance during [[Installation]]. Configure your cluster by running:
    ```
    cd ~
    source ~/mozart/bin/activate
