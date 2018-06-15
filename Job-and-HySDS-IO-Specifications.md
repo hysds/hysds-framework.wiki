@@ -128,8 +128,10 @@ The `hysds-io` file is designed to create a wiring to the specified `params` def
 ### JSON Parameters
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
+| `component` | optional | string | component web interface to display this job type in (`tosca` or `figaro`); defaults to `tosca` | 
 | `label` | optional | string | label to be used when this job type is displayed in web interfaces (`tosca` and `figaro`); otherwise it will show an automatically generated label based on the string after the "hysds.io.json." of the `hysds-io` file |
 | `submission_type` | optional | string | specifies if the job should be submitted once per product in query or once per job submission; `iteration` for a submission of the job for each result in the query or `individual` for a single submission; defaults to `iteration` |
+| `enable_dedup` | optional | boolean | set to `true` to enable job deduplication; `false` to disable; defaults to `true` |
 | `action-type` | optional | string | action type to expose job as; `on-demand`, `trigger`, or `both`; defaults to `both` |
 | `allowed_accounts` | optional | array | list of strings specifying account user IDs allowed to run this job type from the web interfaces (`tosca` and `figaro`); if not defined, ops account is the only account that can access this job type; if `_all` is specified in the list, then all users will be able to access this job type |
 | `params` | required | array | list of matching param objects from `job-spec` required to run this job (see "`param` Object" below); |
