@@ -82,8 +82,8 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    | VERDI_TAG | docker tag for `verdi` docker image | latest |
    | VERDI_UID | UID of ops user on `ci` instance; used to sync UID upon docker image creation | 1001 |
    | VERDI_GID | GID of ops user on `ci` instance; used to sync GID upon docker image creation | 1001 |
-   | AUTOSCALE_GROUP | prefix to use for naming autoscaling groups | e.g. my-test-autoscaling-group |
-   | PROJECTS | space-delimited list of projects to create code/config bundles for | "dumby dumby_urgent" |
+   | QUEUES | space-delimited list of queues to create autoscaling code/config bundles for | "dumby-job_worker-small dumby-job_worker-large" |
+   | INSTANCE_TYPES | space-delimited list of instance types to use for the corresponding queue as defined in `QUEUES` | "t2.micro t2.micro" |
    | VENUE | unique tag name to differentiate this HySDS cluster from others | e.g. ops or dev or oasis or test |
    | PROVES_URL | url to PROV-ES server (optional) | https://prov-es.jpl.nasa.gov/beta |
    | PROVES_IMPORT_URL | PROV-ES API url for import of PROV-ES documents (optional) | https://prov-es.jpl.nasa.gov/beta/api/v0.1/prov_es/import/json |
