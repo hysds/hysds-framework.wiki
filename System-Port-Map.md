@@ -1,4 +1,4 @@
-| component | all ports | ports needed by external workers (e.g. verdi workers on cloud) |
+| component | all ports | ports needed by workers (e.g. verdi workers on cloud) |
 | --- | --- | --- |
 | mozart-rabbit | 5672, 15672 | 5672 |
 | mozart-figaro-redis | 80, 443, 5555, 6379, 8888, 8898, 9001 | 80, 443, 6379, 8888 |
