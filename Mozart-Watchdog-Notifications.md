@@ -10,6 +10,7 @@ Monitors for job types that have not successfully completed in timeout period.
   * The last successfully completed job of type was N-hours ago.
   * The last failed job of type was N-hours ago.
     * Example: NoClobberException: Destination, s3://s3-us-west-2.amazonaws.com:80/....dataset.json, already exists and no-clobber is set.
+    * Example: SoftTimeLimitExceeded: SoftTimeLimitExceeded()
 
 ### Suggested Mitigation Plan for this alert
 * TODO
