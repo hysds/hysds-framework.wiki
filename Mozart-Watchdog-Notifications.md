@@ -50,7 +50,7 @@ Monitors for celery task-started timeouts.
 * [closed] add watchdog script to monitor for task-started timeouts #231
 * TODO: Similar to checking for stale job-started timeouts
 
-## (3) Worker is alive
+## (4) Worker is alive
 Monitors for worker-heartbeat timeouts.
 
 ### Slackbot notification
@@ -63,7 +63,7 @@ Monitors for worker-heartbeat timeouts.
 * [open] add watchdog script to monitor for worker-heartbeat timeouts #230
 * TODO: Change to emit slackbot notification instead of tagging resource=worker in ES
 
-## (4) Queue churn
+## (5) Queue churn
 Monitors for if have active workers draining each queue. Checks if workers exists that drain each non-empty queue
 
 ### Slackbot notification
