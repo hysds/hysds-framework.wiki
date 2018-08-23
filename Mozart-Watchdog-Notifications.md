@@ -2,7 +2,7 @@ See [[Watchdogs]] for implementation notes.
 
 Separate from Mozart, HySDS employs cron scripts that check Mozart periodically and sends slackbot notifications to the team when specific conditions are detected. Watchdog slackbot notifications are sent to a Slack team channel for the following conditions:
 
-## Processing is alive
+## (1) Processing is alive
 Monitors for job types that have not successfully completed in timeout period.
 
 ### Slackbot notification
@@ -17,7 +17,7 @@ Monitors for job types that have not successfully completed in timeout period.
 * [closed] update watchdog script slackbot to show last few failed jobs instead of last successful job #498
 * [closed] add watchdog script to monitor for mozart jobs that have not successfully completed in timeout period #491
 
-## Processing job timeouts
+## (2) Processing job timeouts
 Monitors for job-started and job-offline timeouts.
 
 ### Slackbot notification
@@ -35,7 +35,7 @@ Look up that job’s soft time limit
 Check if (time started + soft time limit + margin) > now. That is if the time limit with some margin (e.g. 5-mins) has elapsed. If it has, the job should have been killed by celery/verdi by now.
 But if not, the job as shown in Mozart will be stale and stuck in job-started state. Send notifications for these.
 
-## Processing task timeouts
+## (3) Processing task timeouts
 Monitors for celery task-started timeouts.
 
 ### Suggested Mitigation Plan for this alert
@@ -44,7 +44,7 @@ Monitors for celery task-started timeouts.
 * [closed] add watchdog script to monitor for task-started timeouts #231
 * TODO: Similar to checking for stale job-started timeouts
 
-## Worker is alive
+## (3) Worker is alive
 Monitors for worker-heartbeat timeouts.
 
 ### Suggested Mitigation Plan for this alert
@@ -53,7 +53,7 @@ Monitors for worker-heartbeat timeouts.
 * [open] add watchdog script to monitor for worker-heartbeat timeouts #230
 * TODO: Change to emit slackbot notification instead of tagging resource=worker in ES
 
-## Queue churn
+## (4) Queue churn
 Monitors for if have active workers draining each queue. Checks if workers exists that drain each non-empty queue
 
 ### Slackbot notification
