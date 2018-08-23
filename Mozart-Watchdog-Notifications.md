@@ -12,6 +12,7 @@ Monitors for job types that have not successfully completed in timeout period.
     * Example: NoClobberException: Destination, s3://s3-us-west-2.amazonaws.com:80/....dataset.json, already exists and no-clobber is set.
 
 ### Suggested Mitigation Plan for this alert
+* TODO
 
 ### Related tickets
 * [closed] update watchdog script slackbot to show last few failed jobs instead of last successful job #498
@@ -22,9 +23,10 @@ Monitors for job-started and job-offline timeouts.
 
 ### Slackbot notification
 * Queue Status Alert:
- * Error: Possible Job hanging in the queue
+  * Error: Possible Job hanging in the queue
 
 ### Suggested Mitigation Plan for this alert
+* TODO
 
 ### Related tickets
 * [closed] add watchdog script to monitor for job-started and job-offline timeouts #232, which tagged resource=job with tag=timedout
@@ -38,7 +40,11 @@ But if not, the job as shown in Mozart will be stale and stuck in job-started st
 ## (3) Processing task timeouts
 Monitors for celery task-started timeouts.
 
+### Slackbot notification
+* TODO
+
 ### Suggested Mitigation Plan for this alert
+* TODO
 
 ### Related tickets
 * [closed] add watchdog script to monitor for task-started timeouts #231
@@ -47,7 +53,11 @@ Monitors for celery task-started timeouts.
 ## (3) Worker is alive
 Monitors for worker-heartbeat timeouts.
 
+### Slackbot notification
+* TODO
+
 ### Suggested Mitigation Plan for this alert
+* TODO
 
 ### Related tickets
 * [open] add watchdog script to monitor for worker-heartbeat timeouts #230
@@ -58,8 +68,9 @@ Monitors for if have active workers draining each queue. Checks if workers exist
 
 ### Slackbot notification
 * Queue Status Alert:
- * Error : No job running though jobs are waiting in the queue!!
+  * Error : No job running though jobs are waiting in the queue!!
 
 ### Suggested Mitigation Plan for this alert
+* TODO
 
 ### Related tickets
