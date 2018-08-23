@@ -22,7 +22,7 @@ python check_queue_periodicity.py <rabbitmq_account>:<port_no> periodicity_time 
 * If jobs_running>0, query Elasticsearch  to find out the information about last job started. If job started longer than periodicity time (passed by user through command line, presently set for 4 hours), send an alert about ‘possible job stacked’
 
 
-## Job Mionitoring
+## Job Monitoring
 It monitors if a particular job type does not have any successful job completion within a ceratin period of time
 
 ### Source Code 
