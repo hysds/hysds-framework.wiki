@@ -8,7 +8,7 @@
   - [Datasets Reference](Datasets)
   - [[Puppet Automation]]
   - [[Resource Management]] (Mozart)
-  - [[Watchdog Notifications]] (Mozart)
+  - [[Mozart Watchdog Notifications]] (Mozart)
   - [[Dataset Search]] (Tosca)
   - [[Metrics]]
   - [[System Light-Weight Jobs]] (Factotum)
