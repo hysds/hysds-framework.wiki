@@ -73,5 +73,6 @@ Monitors for if have active workers draining each queue. Checks if workers exist
 
 ### Suggested Mitigation Plan for this alert
 * TODO
+* This error may fix itself if ASG kicks in after the watchdog check was last done.
 
 ### Related tickets
