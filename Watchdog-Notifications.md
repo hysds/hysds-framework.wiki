@@ -10,6 +10,9 @@ Related tickets:
 
 # processing job timeouts: monitor for job-started and job-offline timeouts
 
+Slackbot notification
+Queue Status Alert: Error: Possible Job hanging in the queue
+
 Related tickets:
 * [closed] add watchdog script to monitor for job-started and job-offline timeouts #232, which tagged resource=job with tag=timedout
 * TODO: Need to change to variant that emits slackbot notifications.
@@ -34,4 +37,7 @@ Related tickets:
 # queue churn: monitor for if have active workers draining each queue
 
 Checks if workers exists that drain each non-empty queue
+
+Slackbot notification
+Queue Status Alert: Error : No job running though jobs are waiting in the queue!!
 
