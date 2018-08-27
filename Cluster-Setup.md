@@ -27,6 +27,7 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    | MOZART_REDIS_PVT_IP | private IP address of `mozart` redis instance (if running redis on a different instance); otherwise replicate value from MOZART_PVT_IP | 100.64.134.201 |
    | MOZART_REDIS_PUB_IP | publicly accessible IP address of `mozart` redis instance (if running redis on a different instance); otherwise replicate value from MOZART_PUB_IP | 64.34.21.123 |
    | MOZART_REDIS_FQDN | publicly resolvable FQDN of `mozart` redis instance (if running redis on a different instance); otherwise replicate value from MOZART_FQDN | gman-jobs.hysds.net |
+   | MOZART_REDIS_PASSWORD | redis password (if AUTH is configured) | empty string or \<redis password\> |
    | MOZART_ES_PVT_IP | private IP address of `mozart` elasticsearch instance (if running elasticsearch on a different instance); otherwise replicate value from MOZART_PVT_IP | 100.64.134.201 |
    | MOZART_ES_PUB_IP | publicly accessible IP address of `mozart` elasticsearch instance (if running elasticsearch on a different instance); otherwise replicate value from MOZART_PUB_IP | 64.34.21.123 |
    | MOZART_ES_FQDN | publicly resolvable FQDN of `mozart` elasticsearch instance (if running elasticsearch on a different instance); otherwise replicate value from MOZART_FQDN | gman-jobs.hysds.net |
@@ -43,6 +44,7 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    | METRICS_REDIS_PVT_IP | private IP address of `metrics` redis instance (if running redis on a different instance); otherwise replicate value from METRICS_PVT_IP | 100.64.134.153 |
    | METRICS_REDIS_PUB_IP | publicly accessible IP address of `metrics` redis instance (if running redis on a different instance); otherwise replicate value from METRICS_PUB_IP | 64.34.21.123 |
    | METRICS_REDIS_FQDN | publicly resolvable FQDN of `metrics` redis instance (if running redis on a different instance); otherwise replicate value from METRICS_FQDN | gman-metrics.hysds.net |
+   | METRICS_REDIS_PASSWORD | redis password (if AUTH is configured) | empty string or \<redis password\> |
    | METRICS_ES_PVT_IP | private IP address of `metrics` elasticsearch instance (if running elasticsearch on a different instance); otherwise replicate value from METRICS_PVT_IP | 100.64.134.153 |
    | METRICS_ES_PUB_IP | publicly accessible IP address of `metrics` elasticsearch instance (if running elasticsearch on a different instance); otherwise replicate value from METRICS_PUB_IP | 64.34.21.124 |
    | METRICS_ES_FQDN | publicly resolvable FQDN of `metrics` elasticsearch instance (if running elasticsearch on a different instance); otherwise replicate value from METRICS_FQDN | gman-metrics.hysds.net |
