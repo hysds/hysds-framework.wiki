@@ -13,7 +13,7 @@ Monitors for job types that have not successfully completed in timeout period.
     * Example: SoftTimeLimitExceeded: SoftTimeLimitExceeded()
 
 ### Suggested Mitigation Plan for this alert
-* TODO
+* (to be filled out)
 
 ### Related tickets
 * [closed] update watchdog script slackbot to show last few failed jobs instead of last successful job #498
@@ -24,10 +24,10 @@ Monitors for job-started and job-offline timeouts.
 
 ### Slackbot notification
 * Queue Status Alert:
-  * Error: Possible Job hanging in the queue
+  * Alert: Possible Job hanging in the queue
 
 ### Suggested Mitigation Plan for this alert
-* TODO
+* (to be filled out)
 
 ### Related tickets
 * [closed] add watchdog script to monitor for job-started and job-offline timeouts #232, which tagged resource=job with tag=timedout
@@ -42,10 +42,10 @@ But if not, the job as shown in Mozart will be stale and stuck in job-started st
 Monitors for celery task-started timeouts.
 
 ### Slackbot notification
-* TODO
+* (to be filled out)
 
 ### Suggested Mitigation Plan for this alert
-* TODO
+* (to be filled out)
 
 ### Related tickets
 * [closed] add watchdog script to monitor for task-started timeouts #231
@@ -55,10 +55,10 @@ Monitors for celery task-started timeouts.
 Monitors for worker-heartbeat timeouts.
 
 ### Slackbot notification
-* TODO
+* (to be filled out)
 
 ### Suggested Mitigation Plan for this alert
-* TODO
+* (to be filled out)
 
 ### Related tickets
 * [open] add watchdog script to monitor for worker-heartbeat timeouts #230
@@ -69,10 +69,9 @@ Monitors for if have active workers draining each queue. Checks if workers exist
 
 ### Slackbot notification
 * Queue Status Alert:
-  * Error : No job running though jobs are waiting in the queue!!
+  * Alert : No job running though jobs are waiting in the queue!!
 
 ### Suggested Mitigation Plan for this alert
-* TODO
 * This error may fix itself if ASG kicks in after the watchdog check was last done.
 
 ### Related tickets
