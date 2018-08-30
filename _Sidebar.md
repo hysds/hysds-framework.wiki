@@ -5,6 +5,7 @@
   - [[Cluster Setup]]
   - [[Hello World]]
   - [[Hello Dataset]]
+  - [[Upgrade]]
   - [Datasets Reference](Datasets)
   - [[Puppet Automation]]
   - [[Resource Management]] (Mozart)
