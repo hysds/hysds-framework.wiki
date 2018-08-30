@@ -6,7 +6,7 @@ For definitions of terminology used, please refer to our [terminology reference]
 The latest releases are here: https://github.com/hysds/hysds-framework/releases.
 Each was taken from the latest head state of all repos at time of release.
 
-## Prerequisites - Graceful Shutdown
+## Graceful Shutdown
 
 To preserve the state of queued/running HySDS jobs `mozart`, the HySDS cluster should be brought down gracefully as follows:
 
@@ -30,16 +30,19 @@ To preserve the state of queued/running HySDS jobs `mozart`, the HySDS cluster s
    ```
    supervisorctl status  | grep ^sync_ | awk '{print $1}' | xargs -i -t supervisorctl stop {}
    ```
-1. Cancel consumption of jobs:
+1. Cancel consumption of tasks:
    ```
    sudo rabbitmqctl list_queues 2>&1 | grep -v '^celery' | tail -n +2 | awk '{print $1}' | xargs -i -t celery -A hysds control cancel_consumer {}
    ```
-1. Log into the RabbitMQ admin interface to ensure that all queues show `0` in the `Unacked` column of the `Queues` tab. To show only the job queues, enter `^(?!celery)` in the filter text box and check the `Regex` checkbox.
+1. Log into the RabbitMQ admin interface to ensure that all queues show `0` in the `Unacked` column of the `Queues` tab. To show only the job/tasks queues, enter `^(?!celery)` in the filter text box and check the `Regex` checkbox. If there are jobs/tasks currently running, you can either wait for them to complete or kill them manually. Below screenshot shows the `Unacked` column with all zeros signifying that there are no jobs/tasks currently running.
    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/upgrade-rabbitmq.png|alt=rabbitmq]]
 1. Log into `figaro` and ensure that it matches what you see in the RabbitMQ admin interface
    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/upgrade-figaro.png|alt=head]]
 
+## Upgrade
+
 ### Install HySDS framework on mozart
+
 1. Log into your `mozart` instance
    ```
    ssh -i <PEM file> ops@<mozart IP>
