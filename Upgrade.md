@@ -22,6 +22,9 @@ To preserve the state of queued/running HySDS jobs `mozart`, the HySDS cluster s
    crontab -l > crontab.$(date -u -Iseconds)
    crontab -r
    ```
+
+### Gracefully shutdown the workers
+
 1. Log into your `mozart` instance
    ```
    ssh -i <PEM file> ops@<mozart IP>
@@ -41,8 +44,6 @@ To preserve the state of queued/running HySDS jobs `mozart`, the HySDS cluster s
 1. Your cluster is now ready for the upgrade
 
 ## Upgrade
-
-### Install HySDS framework on mozart
 
 1. Log into your `mozart` instance
    ```
