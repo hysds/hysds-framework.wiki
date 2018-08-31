@@ -45,7 +45,7 @@ To preserve the state of queued/running HySDS jobs `mozart`, the HySDS cluster s
 
 ## Upgrade
 
-### Update HySDS core using hysds-framework
+### Update HySDS core using hysds-framework and sdscli
 
 1. Log into your `mozart` instance
    ```
