@@ -25,6 +25,7 @@ This section provides documentation on the core HySDS system.
 - [[Cluster Setup]]
 - [[Hello World]]
 - [[Hello Dataset]]
+- [[Upgrade]]
 - [Datasets Reference](Datasets)
 - [[Puppet Automation]]
 - [[FAQs]]
