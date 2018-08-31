@@ -37,13 +37,15 @@ To preserve the state of queued/running HySDS jobs `mozart`, the HySDS cluster s
    ```
    sudo rabbitmqctl list_queues 2>&1 | grep -v '^celery' | tail -n +2 | awk '{print $1}' | xargs -i -t celery -A hysds control cancel_consumer {}
    ```
-1. Log into the RabbitMQ admin interface to ensure that all queues show `0` in the `Unacked` column of the `Queues` tab. To show only the job/tasks queues, enter `^(?!celery)` in the filter text box and check the `Regex` checkbox. If there are jobs/tasks currently running, you can either wait for them to complete or kill them manually. Below screenshot shows the `Unacked` column with all zeros signifying that there are no jobs/tasks currently running.
+1. Log into the RabbitMQ admin interface to ensure that all queues show `0` in the `Unacked` column of the `Queues` tab. To show only the job/tasks queues, enter `^(?!celery)` in the filter text box and check the `Regex` checkbox. If there are jobs/tasks currently running, you can either wait for them to complete or kill them manually to retry them later after the upgrade. Below screenshot shows the `Unacked` column with all zeros signifying that there are no jobs/tasks currently running.
    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/upgrade-rabbitmq.png|alt=rabbitmq]]
 1. Log into `figaro` and ensure that it matches what you see in the RabbitMQ admin interface
    [[https://github.com/hysds/hysds-framework/blob/master/wiki_images/upgrade-figaro.png|alt=head]]
 1. Your cluster is now ready for the upgrade
 
 ## Upgrade
+
+### Update HySDS core using hysds-framework
 
 1. Log into your `mozart` instance
    ```
@@ -156,6 +158,9 @@ To preserve the state of queued/running HySDS jobs `mozart`, the HySDS cluster s
    ```
    sds status all
    ```
+
+### Restore all timer based job submission scripts (e.g. crontab on `factotum`)
+
 1. Log back into `factotum` and restore the crontab
    ```
    ssh -i <PEM file> ops@<factotum IP>
