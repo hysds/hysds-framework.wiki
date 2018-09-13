@@ -25,7 +25,7 @@
       ```
   1. Install requisite yum packages:
       ```
-      yum -y install puppet puppet-firewalld nscd ntp wget curl subversion git vim screen
+      yum -y install puppet puppet-firewalld nscd chrony wget curl subversion git vim screen
       ```
   1. Clean yum cache:
       ```
