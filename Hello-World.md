@@ -134,11 +134,11 @@ When installation (see [[Installation]]) and setup of your HySDS cluster (see [[
     If it is not running, run `sds start all`.
 13. Now we need to configure our new job type for continuous integration and deployment. Since we're still developing this job type, we'll configure it using the master branch instead of release tags
     ```
-    sds ci add_job https://github.com/<your github account>/hello_world.git s3 $UID $(id -g) -b master
+    sds ci add_job -b master https://github.com/<your github account>/hello_world.git s3 
     ```
     If jenkins needs to use an OAuth token to access the repo, specify the `-k` option and ensure that `GIT_OAUTH_TOKEN` was specified in `$HOME/.sds/config`:
     ```
-    sds ci add_job https://github.com/<your github account>/hello_world.git s3 $UID $(id -g) -b master -k
+    sds ci add_job -b master -k https://github.com/<your github account>/hello_world.git s3  
     ```
     You should have output similar to the following
     ```
