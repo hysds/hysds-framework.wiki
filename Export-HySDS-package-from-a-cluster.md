@@ -2,7 +2,7 @@
 For definitions of terminology used, please refer to our [terminology reference](https://github.com/hysds/hysds-framework/wiki/Docs#general-hysds-terminology).
 
 ## Prerequisites
-- You have a HySDS cluster with a `ci` instance that has built and deployed a PGE from a repository
+- You have a HySDS cluster with a `ci` instance that has built and deployed a PGE from a repository or has previously imported a HySDS package.
 
 ## On your `mozart` instance
 1. List all HySDS packages installed in your cluster:
