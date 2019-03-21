@@ -121,36 +121,80 @@ When installation of the HySDS framework is complete on your `mozart` instance (
    ``` 
 1. Ensure `mozart` component can connect to other components over ssh using the configured `KEY_FILENAME`. If correctly configured, the `sds status all` command should show that it was able to ssh into each component to check that the `supervisord` daemon was not running like below:
     ```
-    sds status all
+    sds status
     ########################################
     grq
     ########################################
-    [100.64.106.214] Executing task 'status'
+    ----------------------------------------
+    third-party services
+    ----------------------------------------
+    [100.64.134.135] Executing task 'systemctl'
+    elasticsearch: ACTIVE
+    ----------------------------------------
+    supervised services
+    ----------------------------------------
+    [100.64.134.135] Executing task 'status'
     Supervisord is not running on grq.
     ########################################
     mozart
     ########################################
-    [100.64.106.38] Executing task 'status'
+    ----------------------------------------
+    third-party services
+    ----------------------------------------
+    [100.64.134.172] Executing task 'systemctl'
+    rabbitmq-server: ACTIVE
+    [100.64.134.172] Executing task 'systemctl'
+    redis: ACTIVE
+    [100.64.134.172] Executing task 'systemctl'
+    elasticsearch: ACTIVE
+    ----------------------------------------
+    supervised services
+    ----------------------------------------
+    [100.64.134.172] Executing task 'status'
     Supervisord is not running on mozart.
     ########################################
     metrics
     ########################################
-    [100.64.106.140] Executing task 'status'
+    ----------------------------------------
+    third-party services
+    ----------------------------------------
+    [100.64.134.51] Executing task 'systemctl'
+    redis: ACTIVE
+    [100.64.134.51] Executing task 'systemctl'
+    elasticsearch: ACTIVE
+    ----------------------------------------
+    supervised services
+    ----------------------------------------
+    [100.64.134.51] Executing task 'status'
     Supervisord is not running on metrics.
     ########################################
     factotum
     ########################################
-    [100.64.106.64] Executing task 'status'
+    ----------------------------------------
+    supervised services
+    ----------------------------------------
+    [100.64.134.157] Executing task 'status'
     Supervisord is not running on factotum.
     ########################################
     ci
     ########################################
-    [100.64.106.220] Executing task 'status'
+    ----------------------------------------
+    third-party services
+    ----------------------------------------
+    [100.64.134.108] Executing task 'systemctl'
+    jenkins: ACTIVE
+    ----------------------------------------
+    supervised services
+    ----------------------------------------
+    [100.64.134.108] Executing task 'status'
     Supervisord is not running on ci.
     ########################################
     verdi
     ########################################
-    [100.64.106.220] Executing task 'status'
+    ----------------------------------------
+    supervised services
+    ----------------------------------------
+    [100.64.134.108] Executing task 'status'
     Supervisord is not running on verdi.
     ```
     Otherwise if any of the components show the following error, for example for the grq component:
