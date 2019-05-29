@@ -38,7 +38,7 @@ The job specification is a JSON field and requires several metadata fields in or
 | key | constraint | type | description |
 | --- | ---------- | ---- | ----------- |
 | `container_image_name` | required | string | docker image name and tag, e.g. docker.io/centos:7 |
-| `container_image_url` | optional | string | url to docker image location or null; if null or unspecified, image will be pulled from dockerhub e.g. "docker pull docker.io/centos:7" |
+| `container_image_url` | optional | string | url to docker image location or null; if null or unspecified, image will be pulled from dockerhub e.g. "docker pull docker.io/centos:7"; use `$CODE_BUCKET_URL` as a prefix, e.g. `$CODE_BUCKET_URL/aria-isce_giant-latest.tar.gz` to generalize to the cluster's code bucket |
 | `container_mappings` | optional | object | same as `imported_worker_files` object |
 
 ### Syntax
@@ -92,7 +92,7 @@ The job specification is a JSON field and requires several metadata fields in or
   "dependency_images": [
     {
       "container_image_name": "aria/isce_giant:latest",
-      "container_image_url": "s3://s3-us-west-2.amazonaws.com/my-hysds-code-bucket/aria-isce_giant-latest.tar.gz",
+      "container_image_url": "$CODE_BUCKET_URL/aria-isce_giant-latest.tar.gz",
       "container_mappings": {
         "$HOME/.netrc": ["/root/.netrc"],
         "$HOME/.aws": ["/root/.aws", "ro"]
