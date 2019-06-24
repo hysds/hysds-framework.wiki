@@ -38,3 +38,4 @@ This section provides documentation on the core HySDS system.
 - [[System Light-Weight Jobs]] (Factotum)
 - [[Workers]] (Verdi)
 - [[Workflows]]
+- [[Releases]]

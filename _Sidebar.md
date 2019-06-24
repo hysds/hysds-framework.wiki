@@ -20,3 +20,4 @@
   - [[System Port Map]]
   - [[FAQs]]
   - [[How Tos]]
+  - [[Releases]]
