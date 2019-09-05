@@ -2,3 +2,4 @@
 - [[Create AWS Resources for Staging Area]]
 - [[Export HySDS package from a cluster]]
 - [[Import HySDS package into a cluster]]
+- [[Set Up CloudWatch Agent]]
