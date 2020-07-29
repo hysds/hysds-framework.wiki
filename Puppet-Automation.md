@@ -1,0 +1,1 @@
+https://hysds-core.atlassian.net/wiki/spaces/HYS/pages/199787712/Puppet+Automation
